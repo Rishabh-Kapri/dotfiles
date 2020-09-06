@@ -1,0 +1,68 @@
+let SessionLoad = 1
+let s:so_save = &so | let s:siso_save = &siso | set so=0 siso=0
+let v:this_session=expand("<sfile>:p")
+silent only
+cd ~/work/flytnow
+if expand('%') == '' && !&modified && line('$') <= 1 && getline(1) == ''
+  let s:wipebuf = bufnr('%')
+endif
+set shortmess=aoO
+badd +29 src/app/domains/indoor/indoor-dashboard/indoor-dashboard.component.css
+badd +25 src/app/domains/indoor/indoor-dashboard/indoor-dashboard.component.html
+badd +54 src/app/domains/flytnow/dashboard/dashboard.component.html
+badd +434 src/app/menus/delivery-menu/delivery-wp-card/delivery-wp-card.component.ts
+badd +655 src/app/core/services/map.service.ts
+badd +664 src/app/menus/delivery-menu/delivery-menu.component.ts
+badd +1 src/app/app-routing.module.ts
+badd +1287 src/app/core/services/roslib.service.ts
+badd +19 src/app/core/http/http-auth.interceptor.ts
+badd +52 src/app/core/services/auth.service.ts
+badd +82 src/app/features/flashlight-controller/flashlight-controller.component.ts
+badd +10 src/app/features/flashlight-controller/flashlight-controller.component.html
+badd +1 src/app/features/flashlight-controller/flashlight-controller.component.css
+badd +198 src/app/domains/flytnow/dashboard/dashboard.component.css
+badd +247 src/app/domains/flytnow/dashboard/dashboard.component.ts
+badd +48 src/app/domains/flytnow/flytnow.module.ts
+badd +15 src/app/features/drone-in-box/drone-in-box.component.ts
+badd +1 src/app/features/drone-in-box/drone-in-box.component.html
+badd +6 src/app/features/drone-in-box/drone-in-box.component.css
+argglobal
+%argdel
+edit src/app/domains/flytnow/dashboard/dashboard.component.css
+set splitbelow splitright
+wincmd t
+set winminheight=0
+set winheight=1
+set winminwidth=0
+set winwidth=1
+argglobal
+setlocal fdm=manual
+setlocal fde=0
+setlocal fmr={{{,}}}
+setlocal fdi=#
+setlocal fdl=0
+setlocal fml=1
+setlocal fdn=20
+setlocal fen
+silent! normal! zE
+let s:l = 198 - ((29 * winheight(0) + 24) / 48)
+if s:l < 1 | let s:l = 1 | endif
+exe s:l
+normal! zt
+198
+normal! 05|
+lcd ~/work/flytnow
+tabnext 1
+if exists('s:wipebuf') && getbufvar(s:wipebuf, '&buftype') isnot# 'terminal'
+  silent exe 'bwipe ' . s:wipebuf
+endif
+unlet! s:wipebuf
+set winheight=1 winwidth=20 winminheight=1 winminwidth=1 shortmess=filnxtToOFcI
+let s:sx = expand("<sfile>:p:r")."x.vim"
+if filereadable(s:sx)
+  exe "source " . fnameescape(s:sx)
+endif
+let &so = s:so_save | let &siso = s:siso_save
+doautoall SessionLoadPost
+unlet SessionLoad
+" vim: set ft=vim :
