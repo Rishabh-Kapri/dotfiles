@@ -46,4 +46,7 @@ call plug#begin('~/.config/nvim/autoload/plugged')
     " Vim quickscope
     Plug 'unblevable/quick-scope'
 
+    " Tmux
+    Plug 'christoomey/vim-tmux-navigator' 
+
 call plug#end()
