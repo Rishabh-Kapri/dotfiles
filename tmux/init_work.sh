@@ -1,5 +1,6 @@
 #!/bin/bash
 
+# open morning stand up meet too
 usage() {
   echo "Usage: -[options]{a|f|w|s|h}"
   echo "  -a          admin project"

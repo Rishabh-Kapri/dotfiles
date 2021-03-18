@@ -46,7 +46,16 @@ call plug#begin('~/.config/nvim/autoload/plugged')
     " Vim quickscope
     Plug 'unblevable/quick-scope'
 
-    " Tmux
-    Plug 'christoomey/vim-tmux-navigator' 
+    " Vim tmux navigator
+    Plug 'christoomey/vim-tmux-navigator'
+
+    " Close buffers without closing whole window
+    Plug 'moll/vim-bbye'
+
+    " FZF checkout
+    Plug 'stsewd/fzf-checkout.vim'
+
+    " Git blame
+    Plug 'zivyangll/git-blame.vim'
 
 call plug#end()

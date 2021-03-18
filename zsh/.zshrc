@@ -83,6 +83,7 @@ source $ZSH/oh-my-zsh.sh
 # else
 #   export EDITOR='mvim'
 # fi
+export "EDITOR=/usr/local/bin/nvim"
 
 # Compilation flags
 # export ARCHFLAGS="-arch x86_64"
@@ -101,6 +102,7 @@ DISABLE_AUTO_TITLE=true
 
 # Base16 Shell
 BASE16_SHELL="$HOME/.config/base16-shell/"
+# BASE16_SHELL_SET_BACKGROUND=false
 [ -n "$PS1" ] && \
     [ -s "$BASE16_SHELL/profile_helper.sh" ] && \
         eval "$("$BASE16_SHELL/profile_helper.sh")"
@@ -113,3 +115,7 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+
+if [ -d "$HOME/.local/bin" ] ; then
+    PATH="$HOME/.local/bin:$PATH"
+fi

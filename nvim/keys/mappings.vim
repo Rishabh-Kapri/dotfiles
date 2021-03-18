@@ -17,10 +17,12 @@ nnoremap <CR> :noh<CR><CR>
 " inoremap <c-u> <ESC>viwUi
 " nnoremap <c-u> viwU<Esc>
 
-" TAB in general mode will move to text buffer
+" TAB in normal mode will move to text buffer
 nnoremap <TAB> :bnext<CR>
 " SHIFT-TAB will go back
 nnoremap <S-TAB> :bprevious<CR>
+" Close the current buffer
+" nnoremap <C-w> :bd<CR>
 
 " Alternate way to save
 nnoremap <C-s> :w<CR>
@@ -41,9 +43,19 @@ nnoremap <C-j> <C-w>j
 nnoremap <C-k> <C-w>k
 nnoremap <C-l> <C-w>l
 
+" Close current buffer
+nnoremap <Leader>w :Bwipeout<CR>
+nnoremap <Leader>W :bufdo :Bdelete<CR>
+
 nnoremap <Leader>o o<Esc>^Da
 nnoremap <Leader>O O<Esc>^Da
 
 " Vim commentary
 nnoremap <space>/ :Commentary<CR>
 vnoremap <space>/ :Commentary<CR>
+
+" Delete and paste without putting in the register
+vnoremap <leader>p "_dP
+
+" Show git blame
+nnoremap <Leader>s :<C-u>call gitblame#echo()<CR>

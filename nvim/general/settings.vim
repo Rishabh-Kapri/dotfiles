@@ -40,5 +40,9 @@ set smartcase                           " smart case searching
 
 au! BufWritePost $MYVIMRC source %      " auto source when writing to init.vm alternatively you can run :source $MYVIMRC
 
+autocmd ColorScheme * highlight Normal guibg=NONE ctermbg=NONE
 " You can't stop me
 cmap w!! w !sudo tee %
+
+
+let g:polyglot_disabled = ['autoindent']
