@@ -29,6 +29,11 @@ call plug#begin('~/.config/nvim/autoload/plugged')
     " Vim surround
     Plug 'tpope/vim-surround'
 
+    " Prettier
+    Plug 'prettier/vim-prettier', {
+      \ 'do': 'yarn install',
+      \ 'for': ['javascript', 'typescript', 'css', 'less', 'scss', 'json', 'graphql', 'markdown', 'vue', 'yaml', 'html'] }
+
     " Javascript syntax
     Plug 'pangloss/vim-javascript'
     " Typescript syntax

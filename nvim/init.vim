@@ -13,6 +13,7 @@ else
   source $HOME/.config/nvim/plug-config/signify.vim
   source $HOME/.config/nvim/plug-config/sneak.vim
   source $HOME/.config/nvim/plug-config/fzf-checkout.vim
+  source $HOME/.config/nvim/plug-config/prettier.vim
 endif
 
 source $HOME/.config/nvim/plug-config/quickscope.vim
