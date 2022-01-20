@@ -63,4 +63,9 @@ call plug#begin('~/.config/nvim/autoload/plugged')
     " Git blame
     Plug 'zivyangll/git-blame.vim'
 
+    " C(++) syntax highlighting
+    Plug 'jackguo380/vim-lsp-cxx-highlight'
+
+    " Rust
+    Plug 'rust-lang/rust.vim'
 call plug#end()

@@ -2,6 +2,7 @@
 let g:mapleader = "\<Space>"
 
 syntax enable                           " Enables syntax highlighing
+filetype plugin indent on               " Required for rust
 set hidden                              " Required to keep multiple buffers open multiple buffers
 set nowrap                              " Display long lines as just one line
 set encoding=utf-8                      " The encoding displayed
@@ -40,6 +41,13 @@ set smartcase                           " smart case searching
 "set autochdir                           " Your working directory will always be the same as your working directory
 
 au! BufWritePost $MYVIMRC source %      " auto source when writing to init.vm alternatively you can run :source $MYVIMRC
+
+autocmd FileType c setlocal ts=4 sts=4 sw=4 " set tabstop, shiftwidth and softtabstop to 4
+
+" augroup project
+"   autocmd!
+"   autocmd BufRead,BufNewFile *.h,*.c set filetype=c.doxygen
+" augroup END
 
 autocmd ColorScheme * highlight Normal guibg=NONE ctermbg=NONE
 " You can't stop me
