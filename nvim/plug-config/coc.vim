@@ -1,7 +1,5 @@
 set hidden
-
-" Some servers have issues with backup files, see #649.
-set nobackup
+" Some servers have issues with backup files, see #649.  set nobackup
 set nowritebackup
 
 " Give more space for displaying messages.
@@ -158,12 +156,4 @@ nmap <space>e :CocCommand explorer<CR>
 " nmap <space>f :CocCommand explorer --preset floating<CR>
 autocmd BufEnter * if (winnr("$") == 1 && &filetype == 'coc-explorer') | q | endif
 
-let g:coc_global_extensions = [
-  \ 'coc-explorer',
-  \ 'coc-tsserver',
-  \ 'coc-rust-analyzer',
-  \ 'coc-json',
-  \ 'coc-html',
-  \ 'coc-css',
-  \ 'coc-angular'
-] 
+let g:coc_global_extensions = ['coc-explorer', 'coc-tsserver', 'coc-rust-analyzer', 'coc-json', 'coc-html', 'coc-css', 'coc-angular'] 
