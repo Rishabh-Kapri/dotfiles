@@ -7,7 +7,7 @@ fi
 
 # If you come from bash you might have to change your $PATH.  # export PATH=$HOME/bin:/usr/local/bin:$PATH 
 # Path to your oh-my-zsh installation.
-export ZSH="/home/rishabh/.oh-my-zsh"
+export ZSH="/home/gh05t/.oh-my-zsh"
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time oh-my-zsh is loaded, in which case,
@@ -131,3 +131,4 @@ export LS_COLORS="$LS_COLORS:ow=1;34;100:tw=1;34:"
 # clang path
 export PATH="$HOME/llvm-project/build/bin:$PATH"
 export LD_LIBRARY_PATH="$HOME/llvm-project/build/lib:$LD_LIBRARY_PATH"
+source ~/powerlevel10k/powerlevel10k.zsh-theme
