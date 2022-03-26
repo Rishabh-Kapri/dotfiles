@@ -43,12 +43,14 @@ set smartcase                           " smart case searching
 au! BufWritePost $MYVIMRC source %      " auto source when writing to init.vm alternatively you can run :source $MYVIMRC
 
 autocmd FileType c setlocal ts=4 sts=4 sw=4 " set tabstop, shiftwidth and softtabstop to 4
+autocmd FileType go setlocal ts=4 sts=4 sw=4 " set tabstop, shiftwidth and softtabstop to 4
 
 " augroup project
 "   autocmd!
 "   autocmd BufRead,BufNewFile *.h,*.c set filetype=c.doxygen
 " augroup END
 
+" autocmd BufRead,BufNewFile *.go set filetype=go
 autocmd ColorScheme * highlight Normal guibg=NONE ctermbg=NONE
 " You can't stop me
 cmap w!! w !sudo tee %

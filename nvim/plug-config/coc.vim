@@ -93,10 +93,14 @@ augroup mygroup
   autocmd User CocJumpPlaceholder call CocActionAsync('showSignatureHelp')
 augroup end
 
+highlight CocUnusedHighlight ctermbg=NONE guibg=NONE guifg=#808080
+
 " Applying codeAction to the selected region.
 " Example: `<leader>aap` for current paragraph
 xmap <leader>a  <Plug>(coc-codeaction-selected)
 nmap <leader>a  <Plug>(coc-codeaction-selected)
+xmap <leader>aa <Plug>(coc-codelens-action)
+nmap <leader>aa <Plug>(coc-codelens-action)
 
 " Remap keys for applying codeAction to the current buffer.
 nmap <leader>ac  <Plug>(coc-codeaction)
@@ -140,6 +144,7 @@ nnoremap <silent><nowait> <space>a  :<C-u>CocList diagnostics<cr>
 nnoremap <silent><nowait> <space>e  :<C-u>CocList extensions<cr>
 " Show commands.
 nnoremap <silent><nowait> <space>c  :<C-u>CocList commands<cr>
+nnoremap <silent><nowait> <space>K  :<C-u>Show documentation<cr>
 " Find symbol of current document.
 nnoremap <silent><nowait> <space>o  :<C-u>CocList outline<cr>
 " Search workspace symbols.
@@ -156,4 +161,4 @@ nmap <space>e :CocCommand explorer<CR>
 " nmap <space>f :CocCommand explorer --preset floating<CR>
 autocmd BufEnter * if (winnr("$") == 1 && &filetype == 'coc-explorer') | q | endif
 
-let g:coc_global_extensions = ['coc-explorer', 'coc-tsserver', 'coc-rust-analyzer', 'coc-json', 'coc-html', 'coc-css', 'coc-angular'] 
+let g:coc_global_extensions = ['coc-explorer', 'coc-tsserver', 'coc-rust-analyzer', 'coc-json', 'coc-html', 'coc-css', 'coc-angular', 'coc-eslint'] 

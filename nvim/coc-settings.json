@@ -5,7 +5,8 @@
     "html",
     "json",
     "javascript",
-    "typescript"
+    "typescript",
+    "go"
   ],
   // explorer
   "explorer.width": 30,
@@ -22,6 +23,22 @@
   },
   "explorer.file.showHiddenFiles": true,
   "languageserver": {
+    "golang": {
+      "command": "/home/gh05t/go/bin/gopls",
+      "rootPatterns": [
+        "go.work",
+        "go.mod",
+        ".vim/",
+        ".git/",
+        ".hg/"
+      ],
+      "filetypes": [
+        "go"
+      ],
+      "initializationOptions": {
+        "usePlaceholders": true
+      }
+    },
     "ccls": {
       "command": "ccls",
       "args": [
@@ -50,19 +67,14 @@
       }
     }
   },
-  "initializationOptions": {
-    // This will re-index the file on buffer change which is definitely a performance hit. See if it works for you
-    "index": {
-      "onChange": true
-    },
-    // This is mandatory!
-    "highlight": {
-      "lsRanges": true
-    }
-  },
-  // tslint
-  "tslint.autoFixOnSave": true,
   // "tsserver.log": "verbose",
   // "tsserver.trace.server": "verbose"
-  "typescript.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBraces": true
+  "typescript.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBraces": true,
+  "codeLens.enable": true,
+  // "javascript.referencesCodeLens.enable": false,
+  // "typescript.referencesCodeLens.enable": false,
+  "codeLens.position": "eol",
+  "semanticTokens.filetypes": [
+    "go"
+  ]
 }

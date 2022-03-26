@@ -128,7 +128,11 @@ export EDITOR=$VISUAL
 # Purple directory background instead of green
 export LS_COLORS="$LS_COLORS:ow=1;34;100:tw=1;34:"
 
+# go path
+export PATH="$PATH:/usr/local/go/bin"
 # clang path
 export PATH="$HOME/llvm-project/build/bin:$PATH"
 export LD_LIBRARY_PATH="$HOME/llvm-project/build/lib:$LD_LIBRARY_PATH"
 source ~/powerlevel10k/powerlevel10k.zsh-theme
+
+alias gnome-terminal='gnome-terminal --full-screen'

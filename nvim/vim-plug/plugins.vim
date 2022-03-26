@@ -2,6 +2,8 @@ call plug#begin('~/.config/nvim/autoload/plugged')
 
     " Better Syntax Support
     Plug 'sheerun/vim-polyglot'
+    Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
+
     " File Explorer
     Plug 'scrooloose/NERDTree'
     " File explorer icons
@@ -68,4 +70,8 @@ call plug#begin('~/.config/nvim/autoload/plugged')
 
     " Rust
     Plug 'rust-lang/rust.vim'
-call plug#end()
+
+    " Css Color
+    Plug 'ap/vim-css-color'
+
+    call plug#end()
