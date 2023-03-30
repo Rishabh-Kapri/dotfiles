@@ -7,7 +7,7 @@ fi
 
 # If you come from bash you might have to change your $PATH.  # export PATH=$HOME/bin:/usr/local/bin:$PATH 
 # Path to your oh-my-zsh installation.
-export ZSH="/home/gh05t/.oh-my-zsh"
+export ZSH="$HOME/.oh-my-zsh"
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time oh-my-zsh is loaded, in which case,
@@ -73,7 +73,7 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git zsh-autosuggestions)
+plugins=(auto-notify git zsh-syntax-highlighting zsh-history-substring-search zsh-autosuggestions)
 
 source $ZSH/oh-my-zsh.sh
 
@@ -133,6 +133,13 @@ export PATH="$PATH:/usr/local/go/bin"
 # clang path
 export PATH="$HOME/llvm-project/build/bin:$PATH"
 export LD_LIBRARY_PATH="$HOME/llvm-project/build/lib:$LD_LIBRARY_PATH"
-source ~/powerlevel10k/powerlevel10k.zsh-theme
+# source ~/powerlevel10k/powerlevel10k.zsh-theme
 
 alias gnome-terminal='gnome-terminal --full-screen'
+
+# Bind up and down arrow keys to search the history
+bindkey '^[[A' history-substring-search-up
+bindkey '^[[B' history-substring-search-down
+
+# Ignore commands from auto notify
+AUTO_NOTIFY_IGNORE+=("")
