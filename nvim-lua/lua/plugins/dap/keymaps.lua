@@ -1,6 +1,9 @@
 local M = {}
 
-local whichkey = require "which-key"
+local status, whichkey = pcall(require, "which-key")
+if not status then
+  return
+end
 
 -- local function keymap(lhs, rhs, desc)
 --   vim.keymap.set("n", lhs, rhs, { silent = true, desc = desc })

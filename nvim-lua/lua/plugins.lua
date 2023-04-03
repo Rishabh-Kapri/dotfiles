@@ -165,6 +165,7 @@ function M.setup()
 		use({
 			"folke/which-key.nvim",
 			event = "VimEnter",
+      module = { "which-key" },
 			config = function()
 				require("plugins.which-key").setup()
 			end,
