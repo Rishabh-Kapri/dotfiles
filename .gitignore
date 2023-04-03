@@ -3,3 +3,5 @@ session/
 tmux-client*
 .netrwhist
 node_modules
+plugin/
+nvim.log

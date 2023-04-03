@@ -143,3 +143,7 @@ bindkey '^[[B' history-substring-search-down
 
 # Ignore commands from auto notify
 AUTO_NOTIFY_IGNORE+=("")
+export AUTO_NOTIFY_THRESHOLD=60
+
+# Source cargo
+source "$HOME/.cargo/env"

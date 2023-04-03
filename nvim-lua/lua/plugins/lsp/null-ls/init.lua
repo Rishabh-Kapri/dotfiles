@@ -11,14 +11,16 @@ local builtins = null_ls.builtins
 
 local sources = {
 	-- formatting
-	builtins.formatting.prettierd.with({
-		extra_filetypes = { "toml" },
-		prefer_local = true,
-		env = {
-			PRETTIER_DEFAULT_CONFIG = vim.fn.expand("~/.config/nvim/utils/defaults/.prettierrc.json"),
-		},
-		extra_args = { "--single-quote", "--print-width 120", "--trailing-comma es5" },
-	}),
+	-- builtins.formatting.prettierd.with({
+	-- 	extra_filetypes = { "toml" },
+	-- 	prefer_local = true,
+	-- 	env = {
+	-- 		PRETTIER_DEFAULT_CONFIG = vim.fn.expand("~/.config/nvim/utils/defaults/.prettierrc.json"),
+	-- 	},
+	-- 	extra_args = { "--single-quote", "--print-width 120", "--trailing-comma es5" },
+	-- }),
+	builtins.formatting.prettier,
+	-- builtins.formatting.prettierd,
 	builtins.formatting.shfmt,
 	builtins.formatting.fixjson,
 	builtins.formatting.black.with({ extra_args = { "--fast" } }),
@@ -28,7 +30,9 @@ local sources = {
 
 	-- diagnostics
 	builtins.diagnostics.write_good,
-	builtins.diagnostics.eslint_d,
+	builtins.diagnostics.eslint_d.with({
+		only_local = "node_modules/.bin",
+	}),
 	builtins.diagnostics.flake8,
 	builtins.diagnostics.tsc,
 	builtins.diagnostics.zsh,
@@ -36,7 +40,10 @@ local sources = {
 	-- code action
 	builtins.code_actions.gitsigns,
 	builtins.code_actions.gitrebase,
-	builtins.code_actions.eslint_d,
+	-- builtins.code_actions.refactoring,
+	builtins.code_actions.eslint_d.with({
+		only_local = "node_modules/.bin",
+	}),
 
 	-- hover
 	-- builtins.hover.dictionary,

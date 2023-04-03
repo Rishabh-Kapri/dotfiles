@@ -19,12 +19,28 @@ end
 
 function M.format()
 	if M.autoformat then
-		vim.lsp.buf.format()
+    local buf = vim.api.nvim_get_current_buf()
+    local ft = vim.bo[buf].filetype
+    local have_nls = #require("null-ls.sources").get_available(ft, "NULL_LS_FORMATTING") > 0
+
+    local view = vim.fn.winsaveview()
+    vim.lsp.buf.format({
+      async = true,
+      filter = function(client)
+        if have_nls then
+          return client.name == "null-ls"
+        end
+        return client.name ~= "null-ls"
+      end,
+    })
+    vim.fn.winrestview(view)
 	end
 end
 
 function M.setup(client, buf)
 	local filetype = vim.api.nvim_buf_get_option(buf, "filetype")
+  -- disable semantic token
+  -- client.server_capabilities.semanticTokensProvider = nil
 
 	local enable = false
 	if M.has_formatter(filetype) then
@@ -33,16 +49,21 @@ function M.setup(client, buf)
 		enable = not (client.name == "null-ls")
 	end
 
+  if not enable then
+    return
+  end
 	client.server_capabilities.documentFormattingProvider = enable
 	client.server_capabilities.documentRangeFormattingProvider = enable
-	if client.server_capabilities.documentFormattingProvider then
-		vim.cmd([[
-      augroup LspFormat
-        autocmd! * <buffer>
-        autocmd BufWritePre <buffer> lua require("plugins.lsp.null-ls.formatters").format()
-      augroup END
-    ]])
-	end
+  -- if client.server_capabilities.documentFormattingProvider then
+  -- 	local lsp_format_grp = vim.api.nvim_create_augroup("LspFormat", { clear = true })
+  -- 	vim.api.nvim_create_autocmd("BufWritePre", {
+  -- 		callback = function()
+  -- 			vim.schedule(M.format)
+  -- 		end,
+  -- 		group = lsp_format_grp,
+  -- 		buffer = buf,
+  -- 	})
+  -- end
 end
 
 function M.has_formatter(filetype)

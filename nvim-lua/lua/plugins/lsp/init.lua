@@ -1,9 +1,30 @@
 local M = {}
 
 local servers = {
-	gopls = {},
+	gopls = {
+		settings = {
+			gopls = {
+				hints = {
+					assignVariableTypes = true,
+					compositeLiteralFields = true,
+					compositeLiteralTypes = true,
+					constantValues = true,
+					functionTypeParameters = true,
+					parameterNames = true,
+					rangeVariableTypes = true,
+				},
+				semanticTokens = true,
+			},
+		},
+	},
 	html = {},
-	jsonls = {},
+	jsonls = {
+		settings = {
+			json = {
+				schemas = require("schemastore").json.schemas(),
+			},
+		},
+	},
 	rust_analyzer = {
 		settings = {
 			["rust-analyzer"] = {
@@ -66,7 +87,19 @@ local servers = {
 	},
 	vimls = {},
 	dockerls = {},
-	yamlls = {},
+	yamlls = {
+		schemastore = {
+			enable = true,
+		},
+		settings = {
+			yaml = {
+				hover = true,
+				completion = true,
+				validate = true,
+				schemas = require("schemastore").json.schemas(),
+			},
+		},
+	},
 	bashls = {},
 	angularls = {},
 }
@@ -81,13 +114,19 @@ lsp_signature.setup {
 }
 --]]
 function M.on_attach(client, bufnr)
+	local caps = client.server_capabilities
+
 	-- Enable completion triggered by <C-X><C-O>
 	-- See `:help omnifunc` and `:help ins-completion` for more information.
-	vim.api.nvim_buf_set_option(bufnr, "omnifunc", "v:lua.vim.lsp.omnifunc")
+	if caps.documentFormatttingProvider then
+		vim.bo[bufnr].omnifunc = "v:lua.vim.lsp.omnifunc"
+	end
 
 	-- Use LSP as the handler for formatexpr.
 	-- See `:help formatexpr` for more information.
-	vim.api.nvim_buf_set_option(0, "formatexpr", "v:lua.vim.lsp.formatexpr()")
+	if caps.documentFormatttingProvider then
+		vim.bo[bufnr].formatexpr = "v:lua.vim.lsp.formatexpr()"
+	end
 
 	-- Configure key mappings
 	require("plugins.lsp.keymaps").setup(client, bufnr)
@@ -96,15 +135,15 @@ function M.on_attach(client, bufnr)
 	require("plugins.lsp.null-ls.formatters").setup(client, bufnr)
 
 	local lsp_format_modifications = require("lsp-format-modifications")
-	-- lsp_format_modifications.attach(client, bufnr, { format_on_save = false })
-
-	-- Configure for typescript
-	--if client.name == "tsserver" then
-	--require("plugins.lsp.typescript").setup(client)
-	--end
+	lsp_format_modifications.attach(client, bufnr, { format_on_save = true })
 end
 
 local capabilities = vim.lsp.protocol.make_client_capabilities()
+capabilities.textDocument.completion.completionItem.snippetSupport = true
+capabilities.textDocument.foldingRange = {
+	dynamicRegistration = false,
+	lineFoldingOnly = true,
+}
 
 M.capabilities = require("cmp_nvim_lsp").default_capabilities(capabilities)
 
@@ -126,6 +165,17 @@ function M.setup()
 
 	-- Installer
 	require("plugins.lsp.mason").setup(servers, opts)
+end
+
+local diagnostics_active = true
+
+function M.toggle_diagnostics()
+	diagnostics_active = not diagnostics_active
+	if diagnostics_active then
+		vim.diagnostic.show()
+	else
+		vim.diagnostic.hide()
+	end
 end
 
 return M

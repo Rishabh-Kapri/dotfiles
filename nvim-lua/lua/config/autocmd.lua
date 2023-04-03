@@ -23,6 +23,6 @@ api.nvim_create_autocmd(
 )
 
 -- hide matchparen on insert mode
--- local matchGroup = api.nvim_create_augroup("HideMatchParen", { clear = true })
--- api.nvim_create_autocmd("InsertEnter", { pattern = "*", command = "NoMatchParen", group = matchGroup })
--- api.nvim_create_autocmd("InsertLeave", { pattern = "*", command = "DoMatchParen", group = matchGroup })
+local matchGroup = api.nvim_create_augroup("HideMatchParen", { clear = true })
+api.nvim_create_autocmd("InsertEnter", { pattern = "*", command = "NoMatchParen", group = matchGroup })
+api.nvim_create_autocmd("InsertLeave", { pattern = "*", command = "DoMatchParen", group = matchGroup })

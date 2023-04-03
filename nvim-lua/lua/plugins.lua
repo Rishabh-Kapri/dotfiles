@@ -2,7 +2,7 @@ local M = {}
 
 function M.setup()
 	-- Indicate first time installation
-	local packer_bootstrap = false
+	local is_bootstrap = false
 
 	-- packer.nvim configuration
 	local conf = {
@@ -23,7 +23,7 @@ function M.setup()
 		local fn = vim.fn
 		local install_path = fn.stdpath("data") .. "/site/pack/packer/start/packer.nvim"
 		if fn.empty(fn.glob(install_path)) > 0 then
-			packer_bootstrap = fn.system({
+			fn.system({
 				"git",
 				"clone",
 				"--depth",
@@ -31,15 +31,17 @@ function M.setup()
 				"https://github.com/wbthomason/packer.nvim",
 				install_path,
 			})
+			is_bootstrap = true
 			vim.cmd([[packadd packer.nvim]])
 		end
-		-- Checks for write event on plugins.lua file and sources the file
-		vim.cmd([[
-      augroup packer_user_config
-        autocmd!
-        autocmd BufWritePost plugins.lua source <afile> | PackerCompile
-      augroup end
-    ]])
+		-- Run PackerCompile if there are changes in this file
+		-- vim.cmd "autocmd BufWritePost plugins.lua source <afile> | PackerCompile"
+		local packer_grp = vim.api.nvim_create_augroup("packer_user_config", { clear = true })
+		vim.api.nvim_create_autocmd({ "BufWritePost" }, {
+			pattern = vim.fn.expand("~/home/.config/nvim"),
+			command = "source <afile> | PackerCompile",
+			group = packer_grp,
+		})
 	end
 
 	-- Plugins
@@ -62,12 +64,46 @@ function M.setup()
 		use({
 			"navarasu/onedark.nvim",
 			config = function()
-				require("onedark").setup({
-					style = "darker",
-				})
-				vim.cmd("colorscheme onedark")
+				require("plugins.colorscheme").setup("one_dark")
 			end,
+			disable = false,
 		})
+		use({
+			"olimorris/onedarkpro.nvim",
+			config = function()
+				require("plugins.colorscheme").setup("one_dark_pro")
+			end,
+			disable = true,
+		})
+		use({
+			"rebelot/kanagawa.nvim",
+			config = function()
+				require("plugins.colorscheme").setup()
+			end,
+			disable = true,
+		})
+		use({
+			"sainnhe/sonokai",
+			config = function()
+				require("plugins.colorscheme").setup("sonokai")
+			end,
+			disable = true,
+		})
+		use({
+			"sainnhe/everforest",
+			config = function()
+				vim.g.everforest_better_performance = 1
+				vim.cmd.colorscheme([[everforest]])
+			end,
+			disable = true,
+		})
+		-- use({
+		-- 	"ful1e5/onedark.nvim",
+		-- 	config = function()
+		-- 		require("onedark").setup()
+		-- 	end,
+		--     disable = false,
+		-- })
 
 		-- Colorizer
 		use({
@@ -115,6 +151,15 @@ function M.setup()
 				require("plugins.gitsigns").setup()
 			end,
 		})
+		use({
+			"tpope/vim-fugitive",
+			opt = true,
+			cmd = { "Git", "GBrowse", "Gdiffsplit", "Gvdiffsplit" },
+			requires = {
+				"tpope/vim-rhubarb",
+				"idanarye/vim-merginal",
+			},
+		})
 
 		-- WhichKey
 		use({
@@ -160,7 +205,8 @@ function M.setup()
 				{ "JoosepAlviste/nvim-ts-context-commentstring", event = "BufReadPre" },
 				{ "p00f/nvim-ts-rainbow", event = "BufReadPre", disable = true },
 				{ "RRethy/nvim-treesitter-textsubjects", event = "BufReadPre" },
-				{ "nvim-treesitter/nvim-treesitter-context", event = "BufReadPre", disable = true },
+				{ "nvim-treesitter/nvim-treesitter-context", disable = false },
+				{ "nvim-treesitter/nvim-treesitter-angular" },
 			},
 		})
 		-- Semantic highlighting
@@ -169,6 +215,7 @@ function M.setup()
 			config = function()
 				require("plugins.hlargs").setup()
 			end,
+			disable = false,
 		})
 
 		-- Telescope
@@ -275,10 +322,6 @@ function M.setup()
 		})
 
 		use({
-			"onsails/lspkind-nvim",
-		})
-
-		use({
 			"hrsh7th/nvim-cmp",
 			event = "InsertEnter",
 			opt = true,
@@ -295,6 +338,7 @@ function M.setup()
 				"saadparwaiz1/cmp_luasnip",
 				"hrsh7th/cmp-nvim-lsp",
 				"hrsh7th/cmp-nvim-lsp-signature-help",
+				{ "onsails/lspkind-nvim", module = { "lspkind" } },
 				-- "hrsh7th/cmp-calc",
 				-- "f3fora/cmp-spell",
 				-- "hrsh7th/cmp-emoji",
@@ -302,7 +346,7 @@ function M.setup()
 					"L3MON4D3/LuaSnip",
 					wants = "friendly-snippets",
 					config = function()
-						require("plugins.luasnip").setup()
+						require("plugins.snip").setup()
 					end,
 				},
 				"rafamadriz/friendly-snippets",
@@ -372,18 +416,32 @@ function M.setup()
 					disable = true,
 				},
         --]]
+				{ "b0o/schemastore.nvim", module = { "schemastore" } },
 				"jose-elias-alvarez/typescript.nvim",
 				{
 					"zbirenbaum/neodim",
 					config = function()
 						require("plugins.neodim").setup()
 					end,
+					disable = true,
 				},
 				{
 					"joechrisellis/lsp-format-modifications.nvim",
 				},
 				-- "ray-x/lsp_signature.nvim",
 			},
+		})
+
+		-- Trouble
+		use({
+			"folke/trouble.nvim",
+			cmd = { "TroubleToggle", "Trouble" },
+			module = { "trouble.providers.telescope" },
+			config = function()
+				require("trouble").setup({
+					use_diagnostic_signs = true,
+				})
+			end,
 		})
 
 		-- Lspsaga
@@ -393,6 +451,7 @@ function M.setup()
 			config = function()
 				require("plugins.lspsaga").setup()
 			end,
+			disable = true,
 		})
 
 		-- Rust
@@ -415,7 +474,47 @@ function M.setup()
 			end,
 		})
 
-		if packer_bootstrap then
+		-- Debugging
+		use({
+			"mfussenegger/nvim-dap",
+			opt = true,
+			module = { "dap" },
+			requires = {
+				{ "theHamsta/nvim-dap-virtual-text", module = { "nvim-dap-virtual-text" } },
+				{ "rcarriga/nvim-dap-ui", module = { "dapui" } },
+				{ "mfussenegger/nvim-dap-python", module = { "dap-python" } },
+				"nvim-telescope/telescope-dap.nvim",
+				{ "leoluz/nvim-dap-go", module = "dap-go" },
+				{ "jbyuki/one-small-step-for-vimkind", module = "osv" },
+				{ "mxsdev/nvim-dap-vscode-js", module = { "dap-vscode-js" } },
+				{
+					"microsoft/vscode-js-debug",
+					opt = true,
+					run = "npm install --legacy-peer-deps && npm run compile",
+					disable = false,
+				},
+			},
+			config = function()
+				require("plugins.dap").setup()
+			end,
+			disable = false,
+		})
+
+		-- Code folding
+		use({
+			"kevinhwang91/nvim-ufo",
+			opt = true,
+			event = { "BufReadPre" },
+			wants = { "promise-async" },
+			requires = "kevinhwang91/promise-async",
+			config = function()
+				require("ufo").setup({ })
+				vim.keymap.set("n", "zR", require("ufo").openAllFolds)
+				vim.keymap.set("n", "zM", require("ufo").closeAllFolds)
+			end,
+		})
+
+		if is_bootstrap then
 			print("Restart Neovim required after installation!")
 			require("packer").sync()
 		end

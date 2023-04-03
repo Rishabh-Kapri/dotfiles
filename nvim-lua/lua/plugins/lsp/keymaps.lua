@@ -14,28 +14,32 @@ local function keymappings(client, bufnr)
 	-- Key mappings
 	-- buf_keymap(bufnr, "n", "K", "<cmd>Lspsaga hover_doc<CR>", opts)
 	buf_keymap(bufnr, "n", "K", "<cmd>lua vim.lsp.buf.hover()<CR>", opts)
-	keymap("n", "gd", "<cmd>Lspsaga goto_definition<CR>", opts)
-	keymap("n", "gD", "<cmd>Lspsaga peek_definition<CR>", opts)
-	keymap("n", "gi", "<cmd>lua vim.lsp.buf.implementation()<CR>", opts)
+	keymap("n", "gd", "<cmd>lua vim.lsp.buf.definition()<CR>", opts)
+	-- keymap("n", "gD", "<cmd>Lspsaga peek_definition<CR>", opts)
+	keymap("n", "gi", "<cmd>Telescope lsp_implementations<CR>", opts)
 	keymap("n", "gt", "<cmd>lua vim.lsp.buf.type_definition()<CR>", opts)
 	keymap("n", "[d", "<cmd>lua vim.diagnostic.goto_prev()<CR>", opts)
 	keymap("n", "]d", "<cmd>lua vim.diagnostic.goto_next()<CR>", opts)
 	keymap("n", "[e", "<cmd>lua vim.diagnostic.goto_prev({severity = vim.diagnostic.severity.ERROR})<CR>", opts)
 	keymap("n", "]e", "<cmd>lua vim.diagnostic.goto_next({severity = vim.diagnostic.severity.ERROR})<CR>", opts)
 
-	keymap("n", "<leader>d", "<cmd>Lspsaga show_line_diagnostics<CR>", opts)
-	keymap("n", "<leader>D", "<cmd>Lspsaga show_cursor_diagnostics<CR>", opts)
-
 	-- Whichkey
 	local keymap_l = {
 		l = {
 			name = "LSP",
-			a = { "<cmd>Lspsaga code_action<CR>", "Code Action" },
-			d = { "<cmd>lua vim.diagnostic.open_float()<CR>", "Line Diagnostics" },
+			a = { "<cmd>lua vim.lsp.buf.code_action()<CR>", "Code Action" },
+			-- a = { "<cmd>Lspsaga code_action<CR>", "Code Action" },
+			d = { "<cmd>lua require('telescope.builtin').diagnostics()<CR>", "Diagnostics" },
+			D = { "<cmd>lua require('plugins.lsp').toggle_diagnostics()<CR>", "Toggle Inline Diagnostics" },
 			h = { "<cmd>Lspsaga lsp_finder<CR>" },
 			i = { "<cmd>LspInfo<CR>", "Lsp Info" },
-			l = { "<cmd>lua vim.lsp.codelens.run", "CodeLens Action" },
-			r = { "<cmd>Lspsaga rename<CR>", "Rename" },
+			l = { "<cmd>lua vim.lsp.codelens.run()<CR>", "CodeLens Action" },
+			n = { "<cmd>lua vim.lsp.buf.rename()<CR>", "Rename" },
+			q = { "<cmd>lua vim.diagnostic.open_float()<CR>", "Show Line Diagnostics" },
+			r = { "<cmd>lua require('telescope.builtin').lsp_references()<CR>", "References" },
+			R = { "<cmd>Trouble lsp_references<cr>", "Trouble References" },
+			s = { "<cmd>lua require('telescope.builtin').lsp_document_symbols()<CR>", "Document Symbols" },
+			t = { "<cmd>TroubleToggle document_diagnostics<CR>", "Trouble" },
 		},
 	}
 	if client.server_capabilities.documentFormattingProvider then
