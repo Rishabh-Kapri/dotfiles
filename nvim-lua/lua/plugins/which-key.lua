@@ -43,7 +43,7 @@ local opts = {
 
 local function normal_keymap()
 	local mappings = {
-		["w"] = { "<cmd>update!<CR>", "Save" },
+    ["w"] = { "<cmd>noa w<CR>", "Save Without Formatting" },
 		["q"] = { "<cmd>q!<CR>", "Quit" },
 		["v"] = { "<C-w>v", "Split Vertically" },
 		["h"] = { "<C-w>s", "Split Horizontally" },
@@ -71,7 +71,18 @@ local function normal_keymap()
 			name = "Git",
 			s = { "<cmd>Neogit<CR>", "Status" },
 		},
-		p = {
+    -- Harpoon
+    n = {
+      name = "Navigation using Harpoon",
+      a = { "<cmd>lua require('harpoon.mark').add_file()<cr>", "Add File" },
+      c = { "<cmd>lua require('harpoon.cmd-ui').toggle_quick_menu()<cr>", "Command Menu" },
+      m = { "<cmd>lua require('harpoon.ui').toggle_quick_menu()<cr>", "UI Menu" },
+    },
+    ["1"] = { "<cmd>lua require('harpoon.ui').nav_file(1)<cr>", "File 1" },
+    ["2"] = { "<cmd>lua require('harpoon.ui').nav_file(2)<cr>", "File 2" },
+    ["3"] = { "<cmd>lua require('harpoon.ui').nav_file(3)<cr>", "File 3" },
+    ["4"] = { "<cmd>lua require('harpoon.ui').nav_file(4)<cr>", "File 4" },
+    x = {
 			name = "Project",
 			p = { "<cmd>lua require'telescope'.extensions.project.project{}<cr>", "List" },
 			s = { "<cmd>Telescope repo list<cr>", "Search" },

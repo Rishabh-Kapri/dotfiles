@@ -95,7 +95,7 @@ function M.setup()
 			dotfiles = false,
 		},
 		log = {
-			enable = true,
+			enable = false,
 			truncate = true,
 			types = {
 				all = false,

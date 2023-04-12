@@ -129,7 +129,12 @@ export EDITOR=$VISUAL
 export LS_COLORS="$LS_COLORS:ow=1;34;100:tw=1;34:"
 
 # go path
-export PATH="$PATH:/usr/local/go/bin"
+export GOPATH=$HOME/go
+export GOROOT=/usr/local/go
+export GOBIN=$GOPATH/bin
+export PATH=$PATH:$GOPATH
+export PATH=$PATH:$GOROOT/bin
+# akgj
 # clang path
 export PATH="$HOME/llvm-project/build/bin:$PATH"
 export LD_LIBRARY_PATH="$HOME/llvm-project/build/lib:$LD_LIBRARY_PATH"

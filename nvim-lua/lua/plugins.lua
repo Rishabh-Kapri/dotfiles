@@ -97,13 +97,6 @@ function M.setup()
 			end,
 			disable = true,
 		})
-		-- use({
-		-- 	"ful1e5/onedark.nvim",
-		-- 	config = function()
-		-- 		require("onedark").setup()
-		-- 	end,
-		--     disable = false,
-		-- })
 
 		-- Colorizer
 		use({
@@ -337,7 +330,7 @@ function M.setup()
 				"ray-x/cmp-treesitter",
 				"hrsh7th/cmp-cmdline",
 				"saadparwaiz1/cmp_luasnip",
-				"hrsh7th/cmp-nvim-lsp",
+				{ "hrsh7th/cmp-nvim-lsp", module = { "cmp_nvim_lsp" } },
 				"hrsh7th/cmp-nvim-lsp-signature-help",
 				{ "onsails/lspkind-nvim", module = { "lspkind" } },
 				-- "hrsh7th/cmp-calc",
@@ -378,28 +371,16 @@ function M.setup()
 		-- LSP
 		use({
 			"neovim/nvim-lspconfig",
-			opt = true,
-			event = "BufReadPre",
 			-- after = { "cmp-nvim-lsp", "nvim-lsp-installer", "lsp_signature.nvim", "lua-dev.nvim" },
-			wants = {
-				-- "nvim-lsp-installer",
-				"mason.nvim",
-				"mason-lspconfig.nvim",
-				"mason-tool-installer.nvim",
-				"cmp-nvim-lsp",
-				"neodev.nvim",
-				"vim-illuminate",
-				"null-ls.nvim",
-				"typescript.nvim",
-			},
 			config = function()
-				require("plugins.lsp.init").setup()
+				require("plugins.lsp").setup()
 			end,
 			requires = {
 				--"williamboman/nvim-lsp-installer",
 				"williamboman/mason.nvim",
 				"williamboman/mason-lspconfig.nvim",
 				"WhoIsSethDaniel/mason-tool-installer.nvim",
+				"jay-babu/mason-null-ls.nvim",
 				"folke/neodev.nvim",
 				{
 					"RRethy/vim-illuminate",
@@ -491,7 +472,7 @@ function M.setup()
 				{
 					"microsoft/vscode-js-debug",
 					opt = true,
-					run = "npm install --legacy-peer-deps && npm run compile",
+					run = "npm install --legacy-peer-deps && npx gulp vsDebugServerBundle && mv dist out",
 					disable = false,
 				},
 			},
@@ -509,12 +490,27 @@ function M.setup()
 			wants = { "promise-async" },
 			requires = "kevinhwang91/promise-async",
 			config = function()
-				require("ufo").setup({ })
+				require("ufo").setup({})
 				vim.keymap.set("n", "zR", require("ufo").openAllFolds)
 				vim.keymap.set("n", "zM", require("ufo").closeAllFolds)
 			end,
 		})
 
+		-- Harpoon
+		use({
+			"ThePrimeagen/harpoon",
+			module = {
+				"harpoon",
+				"harpoon.cmd-ui",
+				"harpoon.mark",
+				"harpoon.ui",
+				"harpoon.term",
+				"telescope._extensions.harpoon",
+			},
+			config = function()
+				require("plugins.harpoon").setup()
+			end,
+		})
 		if is_bootstrap then
 			print("Restart Neovim required after installation!")
 			require("packer").sync()

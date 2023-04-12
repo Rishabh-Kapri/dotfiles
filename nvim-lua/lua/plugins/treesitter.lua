@@ -22,6 +22,7 @@ function M.setup()
 		ensure_installed = {
 			"bash",
 			"dockerfile",
+      "go",
 			"help",
 			"html",
 			"lua",

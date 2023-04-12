@@ -52,8 +52,8 @@ function M.setup(client, buf)
   if not enable then
     return
   end
-	client.server_capabilities.documentFormattingProvider = enable
-	client.server_capabilities.documentRangeFormattingProvider = enable
+  -- client.server_capabilities.documentFormattingProvider = enable
+  -- client.server_capabilities.documentRangeFormattingProvider = enable
   -- if client.server_capabilities.documentFormattingProvider then
   -- 	local lsp_format_grp = vim.api.nvim_create_augroup("LspFormat", { clear = true })
   -- 	vim.api.nvim_create_autocmd("BufWritePre", {
