@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+print_cpu_temps() {
+	if which sensors; then
+		sensors | sed '/^[^k10temp]/d' | sed '/^\s*$/d' | tail -n 1 | awk '{a=$2} END {printf("%5.1fºC", a)}'
+	else
+		echo "No sensors found"
+	fi
+}
+
+print_cpu_temps
