@@ -85,3 +85,6 @@ keymap("n", "<Leader>O", ":<C-u>call append(line('.')-1, repeat([''], v:count1))
 -- Use H and L to go to start and end of the line(^/_ and $ are annoying to use)
 keymap("n", "H", "_", opts)
 keymap("n", "L", "$", opts)
+
+-- run the tmux-sessionizer
+keymap("n", "<C-f>", ":silent !tmux neww tmux-sessionizer<CR>", opts)

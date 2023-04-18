@@ -152,3 +152,7 @@ export AUTO_NOTIFY_THRESHOLD=60
 
 # Source cargo
 source "$HOME/.cargo/env"
+
+export PATH=$PATH:$HOME/tmux-sessionizer
+# Run tmux-sessionizer
+bindkey -s ^f "tmux-sessionizer\n"
