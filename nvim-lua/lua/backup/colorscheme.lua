@@ -125,6 +125,9 @@ local function sonokai_setup()
 	vim.cmd.colorscheme([[sonokai]])
 end
 
+local function nordic_setup()
+  require("nordic").load()
+end
 -- theme should match the setup function names
 function M.setup(theme)
 	if theme == "one_dark_pro" then
@@ -133,6 +136,8 @@ function M.setup(theme)
 		one_dark_setup()
 	elseif theme == "sonokai" then
 		sonokai_setup()
+  elseif theme == "nordic" then
+    nordic_setup()
 	end
 end
 

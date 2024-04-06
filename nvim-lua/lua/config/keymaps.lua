@@ -1,6 +1,20 @@
 local opts = { noremap = true, silent = true }
 local term_opts = { silent = true }
 local expr_opts = { noremap = true, expr = true, silent = true }
+local function FormatSelected()
+  vim.lsp.buf.format({
+    async = false,
+    range = {
+      ["start"] = vim.api.nvim_buf_get_mark(0, "<"),
+      ["end"] = vim.api.nvim_buf_get_mark(0, ">"),
+    },
+  })
+end
+
+-- local apm = require("vim-apm")
+-- local function ToggleAPMMonitor()
+--   apm:toggle_monitor()
+-- end
 
 local keymap = vim.api.nvim_set_keymap
 
@@ -32,10 +46,6 @@ keymap("n", "<M-l>", ":vertical resize +2<CR>", opts)
 keymap("", "<CR>", ":noh<CR><CR>", opts)
 keymap("n", "<ESC>", ":nohlsearch<Bar>:echo<CR>", opts)
 
--- move highlighted text
-keymap("v", "J", ":m '>+1<CR>gv=gv", opts)
-keymap("v", "K", ":m '<-2<CR>gv=gv", opts)
-
 keymap("n", "J", "mzJ`zz", opts)
 
 -- Cursor stays in the middle
@@ -59,17 +69,12 @@ keymap("n", "<Leader>k", "<cmd>lnext<CR>zz", opts)
 keymap("n", "k", "v:count == 0 ? 'gk' : 'k'", expr_opts)
 keymap("n", "j", "v:count == 0 ? 'gj' : 'j'", expr_opts)
 
--- Better indent
-keymap("v", "<", "<gv", opts)
-keymap("v", ">", ">gv", opts)
-
 -- Navigate buffer using TAB
 keymap("n", "<TAB>", ":bnext<CR>", opts)
 keymap("n", "<S-TAB>", ":bprevious<CR>", opts)
 
--- Delete and paste without putting in the register
-keymap("v", "<Leader>p", '"_dp', opts)
-keymap("n", "x", '"_x', opts) -- don't copy the deleted character
+-- don't copy the deleted character
+keymap("n", "x", '"_x', opts)
 
 -- keymap("n", "<Leader>o", "o<Esc>^Da", opts)
 -- keymap("n", "<Leader>O", "O<Esc>^Da", opts)
@@ -88,3 +93,19 @@ keymap("n", "L", "$", opts)
 
 -- run the tmux-sessionizer
 keymap("n", "<C-f>", ":silent !tmux neww tmux-sessionizer<CR>", opts)
+-- VISUAL KEYBINDS
+-- move highlighted text
+keymap("v", "J", ":m '>+1<CR>gv=gv", opts)
+keymap("v", "K", ":m '<-2<CR>gv=gv", opts)
+
+-- Better indent
+keymap("v", "<", "<gv", opts)
+keymap("v", ">", ">gv", opts)
+
+-- Delete and paste without putting in the register
+keymap("v", "<Leader>p", '"_dp', opts)
+
+-- Format selected
+keymap("v", "<Leader>lf", "<Esc><cmd>lua FormatSelected()<CR>", opts)
+
+-- keymap("n", "<Leader>apm", "<Esc><cmd>lua ToggleAPMMonitor()<CR>", opts)
