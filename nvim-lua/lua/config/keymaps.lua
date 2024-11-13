@@ -17,6 +17,7 @@ end
 -- end
 
 local keymap = vim.api.nvim_set_keymap
+local keymap_lua = vim.keymap.set
 
 -- Remap space as leader key
 keymap("", "<Space", "<Nop>", opts)
@@ -106,6 +107,6 @@ keymap("v", ">", ">gv", opts)
 keymap("v", "<Leader>p", '"_dp', opts)
 
 -- Format selected
-keymap("v", "<Leader>lf", "<Esc><cmd>lua FormatSelected()<CR>", opts)
+keymap_lua("v", "<Leader>lf", FormatSelected, opts)
 
 -- keymap("n", "<Leader>apm", "<Esc><cmd>lua ToggleAPMMonitor()<CR>", opts)

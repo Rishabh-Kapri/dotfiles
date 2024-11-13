@@ -82,7 +82,7 @@ return {
 			view = {
 				width = 30,
 				side = "left",
-				hide_root_folder = false,
+				-- hide_root_folder = false,
 				adaptive_size = "true",
 			},
 			actions = {

@@ -134,7 +134,7 @@ export GOROOT=/usr/local/go
 export GOBIN=$GOPATH/bin
 export PATH=$PATH:$GOPATH
 export PATH=$PATH:$GOROOT/bin
-# akgj
+
 # clang path
 export PATH="$HOME/llvm-project/build/bin:$PATH"
 export LD_LIBRARY_PATH="$HOME/llvm-project/build/lib:$LD_LIBRARY_PATH"
@@ -147,7 +147,7 @@ bindkey '^[[A' history-substring-search-up
 bindkey '^[[B' history-substring-search-down
 
 # Ignore commands from auto notify
-AUTO_NOTIFY_IGNORE+=("")
+AUTO_NOTIFY_IGNORE+=("ng")
 export AUTO_NOTIFY_THRESHOLD=60
 
 # Source cargo
@@ -156,3 +156,12 @@ source "$HOME/.cargo/env"
 export PATH=$PATH:$HOME/tmux-sessionizer
 # Run tmux-sessionizer
 bindkey -s ^f "tmux-sessionizer\n"
+
+# Load Angular CLI autocompletion.
+source <(ng completion script)
+
+# The next line updates PATH for the Google Cloud SDK.
+if [ -f '/home/logan/Downloads/google-cloud-sdk/path.zsh.inc' ]; then . '/home/logan/Downloads/google-cloud-sdk/path.zsh.inc'; fi
+
+# The next line enables shell command completion for gcloud.
+if [ -f '/home/logan/Downloads/google-cloud-sdk/completion.zsh.inc' ]; then . '/home/logan/Downloads/google-cloud-sdk/completion.zsh.inc'; fi
