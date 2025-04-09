@@ -49,7 +49,6 @@ function M.setup(servers, options)
     end,
     ["lua_ls"] = function()
       local opts = vim.tbl_deep_extend("force", options, servers["lua_ls"] or {})
-      require("neodev").setup()
       lspconfig.lua_ls.setup(opts)
     end,
     ["rust_analyzer"] = function()

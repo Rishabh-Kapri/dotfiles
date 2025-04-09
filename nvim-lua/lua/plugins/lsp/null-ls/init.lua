@@ -36,6 +36,7 @@ local sources = {
   -- builtins.diagnostics.eslint_d.with({
   --   only_local = "node_modules/.bin",
   -- }),
+  builtins.diagnostics.eslint_d,
   builtins.diagnostics.flake8,
   builtins.diagnostics.tsc,
   builtins.diagnostics.zsh,
@@ -44,10 +45,11 @@ local sources = {
   -- code action
   builtins.code_actions.gitsigns,
   builtins.code_actions.gitrebase,
-  -- builtins.code_actions.refactoring,
+  builtins.code_actions.eslint_d,
   -- builtins.code_actions.eslint_d.with({
   --   only_local = "node_modules/.bin",
   -- }),
+  -- builtins.code_actions.refactoring,
 
   -- hover
   -- builtins.hover.dictionary,

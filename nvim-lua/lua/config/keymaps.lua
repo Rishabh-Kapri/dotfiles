@@ -1,6 +1,7 @@
 local opts = { noremap = true, silent = true }
 local term_opts = { silent = true }
 local expr_opts = { noremap = true, expr = true, silent = true }
+
 local function FormatSelected()
   vim.lsp.buf.format({
     async = false,

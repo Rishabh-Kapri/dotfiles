@@ -6,18 +6,19 @@ return {
     "williamboman/mason-lspconfig.nvim",
     "WhoIsSethDaniel/mason-tool-installer.nvim",
     "jay-babu/mason-null-ls.nvim",
-    "folke/neodev.nvim",
-    "RRethy/vim-illuminate",
-    "jose-elias-alvarez/null-ls.nvim",
-    --[[
     {
-      "j-hui/fidget.nvim",
-      config = function()
-        require("fidget").setup({})
-      end,
-      disable = true,
+      "folke/lazydev.nvim",
+      ft = "lua", -- only load on lua files
+      opts = {}
     },
-    --]]
+    "RRethy/vim-illuminate",
+    "nvimtools/none-ls.nvim",
+    -- {
+    --   "j-hui/fidget.nvim",
+    --   config = function()
+    --     require("fidget").setup({})
+    --   end,
+    -- },
     "b0o/schemastore.nvim",
     "jose-elias-alvarez/typescript.nvim",
     "zbirenbaum/neodim",
@@ -131,7 +132,7 @@ return {
       },
       bashls = {},
       angularls = {},
-      eslint = {},
+      -- eslint = {},
     }
 
     --[[
@@ -198,7 +199,6 @@ lsp_signature.setup {
 
     -- Setup LSP handler
     require("plugins.lsp.handlers").setup()
-
 
     local diagnostics_active = true
 

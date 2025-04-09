@@ -100,7 +100,7 @@ return {
 
     local function lsp_client(msg)
       msg = msg or ""
-      local buf_clients = vim.lsp.get_active_clients()
+      local buf_clients = vim.lsp.get_clients()
       if next(buf_clients) == nil then
         if type(msg) == "boolean" or #msg == 0 then
           return ""
@@ -145,8 +145,8 @@ return {
       if not rawget(vim, "lsp") then
         return ""
       end
-      local messages = vim.lsp.util.get_progress_messages()
-      local Lsp = vim.lsp.util.get_progress_messages()[1]
+      local messages = vim.lsp.status()
+      local Lsp = vim.lsp.status()[1]
       if #messages == 0 then
         return ""
       end
@@ -229,8 +229,8 @@ return {
           },
         },
         lualine_x = {
-          { lsp_progress },
-          { lsp_client, icon = "", color = { fg = colors.violet, gui = "bold" } },
+          { "lsp_status" },
+          -- { lsp_client, icon = "", color = { fg = colors.violet, gui = "bold" } },
           --[[
         {
           function()
