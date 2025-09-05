@@ -1,12 +1,17 @@
 return {
-	"glepnir/lspsaga.nvim",
-	cmd = { "Lspsaga" },
-	config = function()
-		require("lspsaga").setup({
-			symbol_in_winbar = {
-				in_custom = false,
-			},
-		})
-	end,
-	enabled = true,
+  "nvimdev/lspsaga.nvim",
+  config = function()
+    require("lspsaga").setup({
+      lightbulb = {
+        enable = false,
+      },
+      ui = {
+        code_action = "",
+      },
+      symbol_in_winbar = {
+        enable = false,
+      },
+    })
+  end,
+  enabled = true,
 }

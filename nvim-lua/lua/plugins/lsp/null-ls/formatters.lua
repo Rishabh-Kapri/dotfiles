@@ -38,7 +38,7 @@ function M.format()
 end
 
 function M.setup(client, buf)
-	local filetype = vim.api.nvim_buf_get_option(buf, "filetype")
+	local filetype = vim.bo[buf].filetype
   -- disable semantic token
   -- client.server_capabilities.semanticTokensProvider = nil
 

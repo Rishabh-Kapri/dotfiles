@@ -9,7 +9,7 @@ return {
     {
       "folke/lazydev.nvim",
       ft = "lua", -- only load on lua files
-      opts = {}
+      opts = {},
     },
     "RRethy/vim-illuminate",
     "nvimtools/none-ls.nvim",
@@ -23,27 +23,27 @@ return {
     "jose-elias-alvarez/typescript.nvim",
     "zbirenbaum/neodim",
     "joechrisellis/lsp-format-modifications.nvim",
-    -- "ray-x/lsp_signature.nvim",
+    "ray-x/lsp_signature.nvim",
   },
   config = function()
     local M = {}
 
     local servers = {
       gopls = {
-        cmd = { "gopls", "serve" },
-        filetypes = { "go", "gomod" },
         settings = {
           gopls = {
-            hints = {
+            gofumpt = true,
+            usePlaceholders = false,
+            semanticTokens = false,
+            ["ui.inlayhint.hints"] = {
               assignVariableTypes = true,
               compositeLiteralFields = true,
-              compositeLiteralTypes = true,
+              compositeLiteralTypes = false,
               constantValues = true,
               functionTypeParameters = true,
               parameterNames = true,
               rangeVariableTypes = true,
             },
-            semanticTokens = true,
           },
         },
       },
@@ -88,33 +88,33 @@ return {
           },
         },
       },
-      tsserver = {
-        disable_formatting = true,
-        settings = {
-          javascript = {
-            inlayHints = {
-              includeInlayEnumMemberValueHints = true,
-              includeInlayFunctionLikeReturnTypeHints = true,
-              includeInlayFunctionParameterTypeHints = true,
-              includeInlayParameterNameHints = "all", -- 'none' | 'literals' | 'all';
-              includeInlayParameterNameHintsWhenArgumentMatchesName = true,
-              includeInlayPropertyDeclarationTypeHints = true,
-              includeInlayVariableTypeHints = true,
-            },
-          },
-          typescript = {
-            inlayHints = {
-              includeInlayEnumMemberValueHints = true,
-              includeInlayFunctionLikeReturnTypeHints = true,
-              includeInlayFunctionParameterTypeHints = true,
-              includeInlayParameterNameHints = "all", -- 'none' | 'literals' | 'all';
-              includeInlayParameterNameHintsWhenArgumentMatchesName = true,
-              includeInlayPropertyDeclarationTypeHints = true,
-              includeInlayVariableTypeHints = true,
-            },
-          },
-        },
-      },
+      -- tsserver = {
+      --   disable_formatting = true,
+      --   settings = {
+      --     javascript = {
+      --       inlayHints = {
+      --         includeInlayEnumMemberValueHints = true,
+      --         includeInlayFunctionLikeReturnTypeHints = true,
+      --         includeInlayFunctionParameterTypeHints = true,
+      --         includeInlayParameterNameHints = "all", -- 'none' | 'literals' | 'all';
+      --         includeInlayParameterNameHintsWhenArgumentMatchesName = true,
+      --         includeInlayPropertyDeclarationTypeHints = true,
+      --         includeInlayVariableTypeHints = true,
+      --       },
+      --     },
+      --     typescript = {
+      --       inlayHints = {
+      --         includeInlayEnumMemberValueHints = true,
+      --         includeInlayFunctionLikeReturnTypeHints = true,
+      --         includeInlayFunctionParameterTypeHints = true,
+      --         includeInlayParameterNameHints = "all", -- 'none' | 'literals' | 'all';
+      --         includeInlayParameterNameHintsWhenArgumentMatchesName = true,
+      --         includeInlayPropertyDeclarationTypeHints = true,
+      --         includeInlayVariableTypeHints = true,
+      --       },
+      --     },
+      --   },
+      -- },
       vimls = {},
       dockerls = {},
       yamlls = {
@@ -133,6 +133,22 @@ return {
       bashls = {},
       angularls = {},
       -- eslint = {},
+      ts_ls = {},
+      -- pylsp = {},
+      pyright = {
+        settings = {
+          python = {
+            analysis = {
+              autoImportCompletions = true,
+              typeCheckingMode = "off",
+              autoSearchPaths = true,
+              useLibraryCodeForTypes = true,
+              diagnosticMode = "openFilesOnly",
+              stubPath = vim.fn.stdpath("data") .. "/lazy/python-type-stubs/stubs",
+            },
+          },
+        },
+      },
     }
 
     --[[
@@ -146,17 +162,17 @@ lsp_signature.setup {
 --]]
     function M.on_attach(client, bufnr)
       local caps = client.server_capabilities
-      if client.name == "gopls" and not caps.semanticTokensProvider then
-        local semantic = client.config.capabilities.textDocument.semanticTokens
-        client.server_capabilities.semanticTokensProvider = {
-          full = true,
-          legend = {
-            tokenTypes = semantic.tokenTypes,
-            tokenModifiers = semantic.tokenModifiers,
-          },
-          range = true,
-        }
-      end
+      -- if client.name == "gopls" and not caps.semanticTokensProvider then
+      --   local semantic = client.config.capabilities.textDocument.semanticTokens
+      --   client.server_capabilities.semanticTokensProvider = {
+      --     full = true,
+      --     legend = {
+      --       tokenTypes = semantic.tokenTypes,
+      --       tokenModifiers = semantic.tokenModifiers,
+      --     },
+      --     range = true,
+      --   }
+      -- end
 
       -- Enable completion triggered by <C-X><C-O>
       -- See `:help omnifunc` and `:help ins-completion` for more information.
@@ -176,8 +192,8 @@ lsp_signature.setup {
       -- Configure formatting
       require("plugins.lsp.null-ls.formatters").setup(client, bufnr)
 
-      local lsp_format_modifications = require("lsp-format-modifications")
-      lsp_format_modifications.attach(client, bufnr, { format_on_save = true })
+      -- local lsp_format_modifications = require("lsp-format-modifications")
+      -- lsp_format_modifications.attach(client, bufnr, { format_on_save = true })
     end
 
     local capabilities = vim.lsp.protocol.make_client_capabilities()
@@ -217,5 +233,5 @@ lsp_signature.setup {
 
     -- Installer
     require("plugins.lsp.mason").setup(servers, opts)
-  end
+  end,
 }

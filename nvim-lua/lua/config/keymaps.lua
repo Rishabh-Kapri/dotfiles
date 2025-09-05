@@ -108,6 +108,11 @@ keymap("v", ">", ">gv", opts)
 keymap("v", "<Leader>p", '"_dp', opts)
 
 -- Format selected
-keymap_lua("v", "<Leader>lf", FormatSelected, opts)
+keymap_lua("v", "<Leader>lf", FormatSelected, vim.tbl_extend("force", opts, { desc = "Format Selected" }))
+keymap_lua("n", "<C-p>", "<cmd>Telescope find_files<cr>", vim.tbl_extend("force", opts, { desc = "Find files" }))
+
+-- keymap_lua("n", "K", function() vim.lsp.buf.hover() end, vim.tbl_extend("force", opts, { desc = "Hover Definition" }))
+-- keymap_lua("n", "<leader>lf", function() vim.lsp.buf.format({ async = true }) end,
+  -- vim.tbl_extend("force", opts, { desc = "Format" }))
 
 -- keymap("n", "<Leader>apm", "<Esc><cmd>lua ToggleAPMMonitor()<CR>", opts)

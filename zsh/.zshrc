@@ -191,5 +191,17 @@ if [ -f '/home/logan/Downloads/google-cloud-sdk/path.zsh.inc' ]; then . '/home/l
 # The next line enables shell command completion for gcloud.
 if [ -f '/home/logan/Downloads/google-cloud-sdk/completion.zsh.inc' ]; then . '/home/logan/Downloads/google-cloud-sdk/completion.zsh.inc'; fi
 
+alias wezterm="flatpak run org.wezfurlong.wezterm"
+
 # Starship
 eval "$(starship init zsh)"
+
+. "$HOME/.local/bin/env"
+
+# pnpm
+export PNPM_HOME="/home/gh05t/.local/share/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end

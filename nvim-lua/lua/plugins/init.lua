@@ -101,7 +101,7 @@ return {
   },
 
   -- Better surround
-  { "tpope/vim-surround",    event = "InsertEnter" },
+  { "tpope/vim-surround", event = "InsertEnter" },
 
   -- Better vim motions
   {
@@ -153,9 +153,9 @@ return {
   --   end,
   -- },
   {
-    'mrcjkb/rustaceanvim',
-    version = '^4', -- Recommended
-    ft = { 'rust' },
+    "mrcjkb/rustaceanvim",
+    version = "^4", -- Recommended
+    ft = { "rust" },
   },
 
   -- Go
@@ -222,4 +222,9 @@ return {
   --     apm:setup({})
   --   end,
   -- })
+  {
+    "folke/todo-comments.nvim",
+    dependencies = { "nvim-lua/plenary.nvim" },
+    opts = {},
+  },
 }

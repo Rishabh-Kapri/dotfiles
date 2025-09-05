@@ -81,7 +81,7 @@ return {
 					c = { "<cmd>Telescope grep_string<cr>", "Find Text Under Cursor" },
 					d = { "<cmd>lua require('utils.finder').find_dotfiles()<cr>", "Dotfiles" },
 					-- f = { "<cmd>lua require('utils.finder').find_files()<cr>", "Files" }, -- Checks for git files first then filesystem
-					f = { "<cmd>Telescope find_files<cr>", "Find Files" },
+					-- f = { "<cmd>Telescope find_files<cr>", "Find Files" },
 					g = { "<cmd>Telescope git_files<cr>", "Git Files" },
 					h = { "<cmd>Telescope help_tags<cr>", "Help Tags" },
 					s = { "<cmd>Telescope live_grep<cr>", "Search Text" },
@@ -122,14 +122,6 @@ return {
 						"<cmd>lua require('telescope.builtin').colorscheme({enable_preview = true})<cr>",
 						"Colorscheme with Preview",
 					},
-				},
-				z = {
-					name = "Packer",
-					c = { "<cmd>PackerCompile<cr>", "Compile" },
-					i = { "<cmd>PackerInstall<cr>", "Install" },
-					s = { "<cmd>PackerSync<cr>", "Sync" },
-					S = { "<cmd>PackerStatus<cr>", "Status" },
-					u = { "<cmd>PackerUpdate<cr>", "Update" },
 				},
 			}
 			whichkey.register(mappings, opts)
