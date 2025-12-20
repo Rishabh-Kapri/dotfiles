@@ -29,6 +29,7 @@ return {
     sync_install = false,
     ensure_installed = {
       "bash",
+      "clojure",
       "dockerfile",
       "go",
       "html",
@@ -41,6 +42,7 @@ return {
       "python",
       "query",
       "regex",
+      "tsx",
       "typescript",
       "vim",
       "vimdoc",

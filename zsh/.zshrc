@@ -205,3 +205,5 @@ case ":$PATH:" in
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 # pnpm end
+export UPLOAD_LOCATION=/home/gh05t/personal/immich-test-library
+export PATH="$PATH:$HOME/.local/bin"

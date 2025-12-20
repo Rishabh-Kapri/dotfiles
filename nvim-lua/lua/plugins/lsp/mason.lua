@@ -21,7 +21,7 @@ function M.setup(servers, opts)
     ensure_installed = {
       "black",
       "codelldb",
-      "eslint_d",
+      -- "eslint_d",
       "gopls",
       "gofumpt",
       "goimports",
@@ -55,6 +55,9 @@ function M.setup(servers, opts)
 
   vim.lsp.config.gopls = vim.tbl_deep_extend("force", opts, servers["gopls"] or {})
   vim.lsp.config.lua_ls = vim.tbl_deep_extend("force", opts, servers["lua_ls"] or {})
+  vim.lsp.config.angularls = {
+    filetypes = { "typescript", "html", "htmlangular" },
+  }
   vim.lsp.config.ts_ls = {}
 
   local on_attach = function(client, bufnr)
@@ -89,6 +92,7 @@ function M.setup(servers, opts)
       action = telescope_builtin.lsp_implementations,
     })
   end
+
   -- Package installation folder
   local install_root_dir = vim.fn.stdpath("data") .. "/mason"
   -- require("mason-lspconfig").setup_handlers({

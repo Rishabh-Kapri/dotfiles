@@ -35,7 +35,7 @@ return {
         return require("codecompanion.adapters").extend("anthropic", {
           env = {
             api_key =
-            "",
+            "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",
           },
           schema = {
             model = {
@@ -48,7 +48,7 @@ return {
         return require("codecompanion.adapters").extend("openai", {
           env = {
             api_key =
-            "",
+            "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",
           },
           schema = {
             model = {
@@ -60,7 +60,7 @@ return {
       gemini = function()
         return require("codecompanion.adapters").extend("gemini", {
           env = {
-            api_key = "",
+            api_key = "AIzaSyAMPVTu2HYIvzvf79WVDS_3TQvt_2i77uU",
           },
           schema = {
             model = {
@@ -72,7 +72,7 @@ return {
       ollama = function()
         return require("codecompanion.adapters").extend("ollama", {
           env = {
-            url = "",
+            url = "http://192.168.1.34:11434",
           },
           parameters = {
             sync = true,

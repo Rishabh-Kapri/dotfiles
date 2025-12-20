@@ -43,11 +43,11 @@ local function keymappings(client, bufnr)
       i = { "<cmd>LspInfo<CR>", "Lsp Info" },
       l = { "<cmd>lua vim.lsp.codelens.run()<CR>", "CodeLens Action" },
       n = { "<cmd>lua vim.lsp.buf.rename()<CR>", "Rename" },
-      q = { "<cmd>lua vim.diagnostic.open_float()<CR>", "Show Line Diagnostics" },
       r = { "<cmd>lua require('telescope.builtin').lsp_references()<CR>", "References" },
       R = { "<cmd>Trouble lsp_references<cr>", "Trouble References" },
       s = { "<cmd>lua require('telescope.builtin').lsp_document_symbols()<CR>", "Document Symbols" },
       t = { "<cmd>TroubleToggle document_diagnostics<CR>", "Trouble" },
+      y = { "<cmd>lua vim.diagnostic.open_float()<CR>", "Show Line Diagnostics" },
     },
   }
   if client.server_capabilities.documentFormattingProvider then

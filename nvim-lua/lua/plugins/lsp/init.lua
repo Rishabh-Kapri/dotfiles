@@ -132,7 +132,7 @@ return {
       },
       bashls = {},
       angularls = {},
-      -- eslint = {},
+      eslint = {},
       ts_ls = {},
       -- pylsp = {},
       pyright = {
@@ -149,6 +149,7 @@ return {
           },
         },
       },
+      clojure_lsp = {},
     }
 
     --[[

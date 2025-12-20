@@ -1,6 +1,6 @@
 return {
   "TabbyML/vim-tabby",
-  enabled = true,
+  enabled = false,
   lazy = false,
   dependencies = {
     "neovim/nvim-lspconfig",
