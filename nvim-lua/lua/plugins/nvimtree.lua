@@ -73,7 +73,7 @@ return {
 				enable = true,
 				show_on_dirs = true,
 				icons = {
-					hint = "",
+					hint = "󰌶",
 					info = "",
 					warning = "",
 					error = "",
@@ -82,7 +82,7 @@ return {
 			view = {
 				width = 30,
 				side = "left",
-				hide_root_folder = false,
+				-- hide_root_folder = false,
 				adaptive_size = "true",
 			},
 			actions = {

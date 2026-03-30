@@ -3,14 +3,17 @@ local M = {}
 function M.setup()
 	-- Diagnostic signs
 	local diagnostic_signs = {
-		{ name = "DiagnosticSignError", text = "" },
-		{ name = "DiagnosticSignWarn", text = "" },
-		{ name = "DiagnosticSignHint", text = "" },
-		{ name = "DiagnosticSignInfo", text = "" },
+		{ name = "DiagnosticSignError", text = "󰅚 " },
+		{ name = "DiagnosticSignWarn", text = " " },
+		{ name = "DiagnosticSignHint", text = "󰌶 " },
+		{ name = "DiagnosticSignInfo", text = " " },
 	}
 	for _, sign in ipairs(diagnostic_signs) do
 		vim.fn.sign_define(sign.name, { texthl = sign.name, text = sign.text, numhl = sign.name })
 	end
+
+  -- vim.cmd [[autocmd! ColorScheme * highlight NormalFloat guibg=#1f2335]]
+  -- vim.cmd [[autocmd! ColorScheme * highlight FloatBorder guifg=white guibg=#1f2335]]
 
 	-- LSP handlers configuration
 	local lsp = {

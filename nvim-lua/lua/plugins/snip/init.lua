@@ -117,6 +117,7 @@ return {
         { name = "path", group_index = 2 },
         { name = "git", group_index = 2 },
         { name = "orgmode", group_index = 2 },
+        -- { name = "supermaven" },
       },
       formatting = {
         format = function(entry, item)

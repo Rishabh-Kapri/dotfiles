@@ -5,15 +5,40 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
+# Load antigen and themes
+source /$HOME/personal/dotfiles/scripts/antigen.zsh
+antigen use oh-my-zsh
+antigen bundle git
+antigen bundle zsh-users/zsh-syntax-highlighting
+antigen bundle zsh-users/zsh-history-substring-search
+antigen bundle zsh-users/zsh-autosuggestions
+antigen bundle "MichaelAquilina/zsh-you-should-use"
+
+antigen apply
+
+# Save history
+SAVEHIST=5000
+HISTFILE=~/.zsh_history
+HISTSIZE=5000
+
+# History config
+setopt EXTENDED_HISTORY       # Write the history file in the ':start:elapsed;command' format.
+setopt HIST_FIND_NO_DUPS      # Do not display a previously found event.
+setopt HIST_IGNORE_ALL_DUPS   # Delete an old recorded event if a new event is a duplicate.
+setopt HIST_IGNORE_DUPS       # Do not record an event that was just recorded.
+setopt HIST_IGNORE_SPACE      # Do not record an event starting with a space.
+setopt HIST_SAVE_NO_DUPS      # Do not write a duplicate event to the history file.
+setopt SHARE_HISTORY          # Share history between all sessions.
+
 # If you come from bash you might have to change your $PATH.  # export PATH=$HOME/bin:/usr/local/bin:$PATH 
 # Path to your oh-my-zsh installation.
-export ZSH="$HOME/.oh-my-zsh"
+# export ZSH="$HOME/.oh-my-zsh"
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time oh-my-zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-ZSH_THEME="powerlevel10k/powerlevel10k"
+# ZSH_THEME="powerlevel10k/powerlevel10k"
 
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME=random will cause zsh to load
@@ -73,9 +98,9 @@ ZSH_THEME="powerlevel10k/powerlevel10k"
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(auto-notify git zsh-syntax-highlighting zsh-history-substring-search zsh-autosuggestions)
+# plugins=(git zsh-syntax-highlighting zsh-history-substring-search zsh-autosuggestions)
 
-source $ZSH/oh-my-zsh.sh
+# source $ZSH/oh-my-zsh.sh
 
 # User configuration
 
@@ -134,7 +159,7 @@ export GOROOT=/usr/local/go
 export GOBIN=$GOPATH/bin
 export PATH=$PATH:$GOPATH
 export PATH=$PATH:$GOROOT/bin
-# akgj
+
 # clang path
 export PATH="$HOME/llvm-project/build/bin:$PATH"
 export LD_LIBRARY_PATH="$HOME/llvm-project/build/lib:$LD_LIBRARY_PATH"
@@ -147,12 +172,38 @@ bindkey '^[[A' history-substring-search-up
 bindkey '^[[B' history-substring-search-down
 
 # Ignore commands from auto notify
-AUTO_NOTIFY_IGNORE+=("")
+AUTO_NOTIFY_IGNORE+=("ng")
 export AUTO_NOTIFY_THRESHOLD=60
 
 # Source cargo
-source "$HOME/.cargo/env"
+# source "$HOME/.cargo/env"
 
 export PATH=$PATH:$HOME/tmux-sessionizer
 # Run tmux-sessionizer
 bindkey -s ^f "tmux-sessionizer\n"
+
+# Load Angular CLI autocompletion.
+# source <(ng completion script)
+
+# The next line updates PATH for the Google Cloud SDK.
+if [ -f '/home/logan/Downloads/google-cloud-sdk/path.zsh.inc' ]; then . '/home/logan/Downloads/google-cloud-sdk/path.zsh.inc'; fi
+
+# The next line enables shell command completion for gcloud.
+if [ -f '/home/logan/Downloads/google-cloud-sdk/completion.zsh.inc' ]; then . '/home/logan/Downloads/google-cloud-sdk/completion.zsh.inc'; fi
+
+alias wezterm="flatpak run org.wezfurlong.wezterm"
+
+# Starship
+eval "$(starship init zsh)"
+
+. "$HOME/.local/bin/env"
+
+# pnpm
+export PNPM_HOME="/home/gh05t/.local/share/pnpm"
+case ":$PATH:" in
+  *":$PNPM_HOME:"*) ;;
+  *) export PATH="$PNPM_HOME:$PATH" ;;
+esac
+# pnpm end
+export UPLOAD_LOCATION=/home/gh05t/personal/immich-test-library
+export PATH="$PATH:$HOME/.local/bin"

@@ -59,6 +59,13 @@ local options = {
 for k, v in pairs(options) do
   vim.opt[k] = v
 end
+vim.opt.listchars:append({
+  space = ".",
+  tab = ">>",
+  trail = ".",
+  lead = ".",
+  leadmultispace = ".",
+})
 
 -- Current buffer settings
 vim.bo.shiftwidth = 2

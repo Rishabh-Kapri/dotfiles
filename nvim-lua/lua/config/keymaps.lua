@@ -1,6 +1,7 @@
 local opts = { noremap = true, silent = true }
 local term_opts = { silent = true }
 local expr_opts = { noremap = true, expr = true, silent = true }
+
 local function FormatSelected()
   vim.lsp.buf.format({
     async = false,
@@ -17,6 +18,7 @@ end
 -- end
 
 local keymap = vim.api.nvim_set_keymap
+local keymap_lua = vim.keymap.set
 
 -- Remap space as leader key
 keymap("", "<Space", "<Nop>", opts)
@@ -106,6 +108,11 @@ keymap("v", ">", ">gv", opts)
 keymap("v", "<Leader>p", '"_dp', opts)
 
 -- Format selected
-keymap("v", "<Leader>lf", "<Esc><cmd>lua FormatSelected()<CR>", opts)
+keymap_lua("v", "<Leader>lf", FormatSelected, vim.tbl_extend("force", opts, { desc = "Format Selected" }))
+keymap_lua("n", "<C-p>", "<cmd>Telescope find_files<cr>", vim.tbl_extend("force", opts, { desc = "Find files" }))
+
+-- keymap_lua("n", "K", function() vim.lsp.buf.hover() end, vim.tbl_extend("force", opts, { desc = "Hover Definition" }))
+-- keymap_lua("n", "<leader>lf", function() vim.lsp.buf.format({ async = true }) end,
+  -- vim.tbl_extend("force", opts, { desc = "Format" }))
 
 -- keymap("n", "<Leader>apm", "<Esc><cmd>lua ToggleAPMMonitor()<CR>", opts)
