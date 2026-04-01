@@ -1,0 +1,9 @@
+[tools]
+neovim = "0.11.7"
+node = "lts"
+go = "latest"
+python = "3.12"
+ripgrep = "latest"
+fd = "latest"
+fzf = "latest"
+starship = "latest"
