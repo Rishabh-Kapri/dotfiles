@@ -1,11 +1,17 @@
 local api = vim.api
 
 -- close windows with "q"
-api.nvim_create_autocmd(
-  "FileType",
-  { pattern = { "help", "startuptime", "qf", "lspinfo" }, command = [[nnoremap <buffer><silent> q :close<CR>]] }
-)
-api.nvim_create_autocmd("FileType", { pattern = { "man" }, command = [[nnoremap <buffer><silent> q :quit<CR>]] })
+-- api.nvim_create_autocmd(
+--   "FileType",
+--   { pattern = { "help", "startuptime", "qf", "lspinfo" }, command = [[nnoremap <buffer><silent> q :close<CR>]] }
+-- )
+-- api.nvim_create_autocmd("FileType", { pattern = { "man" }, command = [[nnoremap <buffer><silent> q :quit<CR>]] })
+api.nvim_create_autocmd("FileType", {
+  pattern = { "help", "startuptime", "qf", "lspinfo", "man" },
+  callback = function(ev)
+    vim.keymap.set("n", "q", "<cmd>close<CR>", { buffer = ev.buf, silent = true })
+  end,
+})
 
 -- Highlight on yank
 local yankGrp = api.nvim_create_augroup("YankHighlight", { clear = true })
@@ -28,7 +34,13 @@ api.nvim_create_autocmd("InsertEnter", { pattern = "*", command = "NoMatchParen"
 api.nvim_create_autocmd("InsertLeave", { pattern = "*", command = "DoMatchParen", group = matchGroup })
 
 -- don't auto comment new line
-api.nvim_create_autocmd("BufEnter", { command = [[set formatoptions-=cro]] })
+-- api.nvim_create_autocmd("BufEnter", { command = [[set formatoptions-=cro]] })
+api.nvim_create_autocmd("FileType", {
+  pattern = "*",
+  callback = function()
+    vim.opt_local.formatoptions:remove({ "c", "r", "o" })
+  end,
+})
 
 -- go to last loc when opening a buffer
 api.nvim_create_autocmd("BufReadPost", {

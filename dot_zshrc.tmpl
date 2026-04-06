@@ -1,19 +1,48 @@
 # ── Mise ──────────────────────────────────────────────────────────────
 eval "$(~/.local/bin/mise activate zsh)"
 
-# ── Antigen ───────────────────────────────────────────────────────────
-source $HOME/.local/share/antigen/antigen.zsh
-antigen bundle git
-antigen bundle zsh-users/zsh-syntax-highlighting
-antigen bundle zsh-users/zsh-history-substring-search
-antigen bundle zsh-users/zsh-autosuggestions
-antigen bundle MichaelAquilina/zsh-you-should-use
-antigen apply
+# ── Zinit ─────────────────────────────────────────────────────────────
+ZINIT_HOME="$HOME/.local/share/zinit/zinit.git"
+[[ -f "$ZINIT_HOME/zinit.zsh" ]] && source "$ZINIT_HOME/zinit.zsh"
+autoload -Uz _zinit
+(( ${+_comps} )) && _comps[zinit]=_zinit
+
+# ── Plugins ───────────────────────────────────────────────────────────
+# git aliases (replaces antigen bundle git)
+zinit snippet OMZP::git
+
+# you-should-use: loaded immediately (needs to wrap aliases)
+zinit light MichaelAquilina/zsh-you-should-use
+
+# syntax highlighting must load before substring search
+zinit ice wait lucid
+zinit light zsh-users/zsh-syntax-highlighting
+
+# autosuggestions
+zinit ice wait lucid atload'_zsh_autosuggest_start'
+zinit light zsh-users/zsh-autosuggestions
+
+# history-substring-search: must be after syntax-highlighting
+zinit ice wait lucid atload'
+  bindkey "^[[A" history-substring-search-up
+  bindkey "^[[B" history-substring-search-down
+'
+zinit light zsh-users/zsh-history-substring-search
+
+# ── Completions ───────────────────────────────────────────────────────
+autoload -Uz compinit
+# only regenerate .zcompdump once per day (faster startup)
+if [[ -n $HOME/.zcompdump(#qN.mh+24) ]]; then
+  compinit
+else
+  compinit -C
+fi
+zinit cdreplay -q   # replay any completion cdefs registered by plugins
 
 # ── History ───────────────────────────────────────────────────────────
-SAVEHIST=5000
+SAVEHIST=100000
+HISTSIZE=100000
 HISTFILE=~/.zsh_history
-HISTSIZE=5000
 setopt EXTENDED_HISTORY
 setopt HIST_FIND_NO_DUPS
 setopt HIST_IGNORE_ALL_DUPS
@@ -21,6 +50,8 @@ setopt HIST_IGNORE_DUPS
 setopt HIST_IGNORE_SPACE
 setopt HIST_SAVE_NO_DUPS
 setopt SHARE_HISTORY
+setopt PUSHD_IGNORE_DUPS
+setopt CORRECT
 
 # ── Editor ────────────────────────────────────────────────────────────
 export VISUAL=nvim
@@ -58,8 +89,8 @@ esac
   source "$HOME/.local/google-cloud-sdk/completion.zsh.inc"
 {{- end }}
 
+# opencode
+export PATH=$HOME/.opencode/bin:$PATH
+
 # ── Starship (must be last) ───────────────────────────────────────────
 eval "$(starship init zsh)"
-
-# opencode
-export PATH=/home/logan/.opencode/bin:$PATH

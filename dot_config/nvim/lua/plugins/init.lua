@@ -91,9 +91,7 @@ return {
   -- Better Comment
   {
     "numToStr/Comment.nvim",
-    keys = {
-      { "gc", "gcc", "gbc", desc = "Comment" },
-    },
+    keys = { { "gc", mode = { "n", "v" } }, { "gb", mode = { "n", "v" } } },
     config = function()
       require("Comment").setup()
     end,
@@ -104,21 +102,7 @@ return {
   { "tpope/vim-surround", event = "InsertEnter" },
 
   -- Better vim motions
-  {
-    "phaazon/hop.nvim",
-    branch = "v2",
-    cmd = { "HopWord", "HopChar1" },
-    config = function()
-      require("hop").setup({})
-    end,
-  },
-  {
-    "ggandor/lightspeed.nvim",
-    keys = { "s", "S", "f", "F", "t", "T" },
-    config = function()
-      require("lightspeed").setup({})
-    end,
-  },
+  { "folke/flash.nvim",   event = "VeryLazy",   opts = {} },
 
   -- Auto tag
   -- {
@@ -138,7 +122,7 @@ return {
     cmd = { "TroubleToggle", "Trouble" },
     config = function()
       require("trouble").setup({
-        use_diagnostic_signs = true,
+        modes = { diagnostics = { auto_close = true } },
       })
     end,
   },
@@ -210,6 +194,7 @@ return {
 
   -- Vimwiki
   "vimwiki/vimwiki",
+  enabled = false,
   -- if is_bootstrap then
   -- 	print("Restart Neovim required after installation!")
   -- 	require("packer").sync()

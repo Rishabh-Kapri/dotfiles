@@ -27,6 +27,8 @@ local options = {
   expandtab = true,                        -- convert tabs to spaces
   shiftwidth = 2,                          -- the number of spaces inserted for each indentation
   tabstop = 2,                             -- insert 2 spaces for a tab
+  softtabstop = 2,                         -- insert 2 spaces for a tab (when pressed <BS>)
+  textwidth = 120,                         -- maximum width of text that is being inserted
   cursorline = true,                       -- highlight the current line
   number = true,                           -- set numbered lines
   relativenumber = true,                   -- set relative numbered lines
@@ -68,10 +70,10 @@ vim.opt.listchars:append({
 })
 
 -- Current buffer settings
-vim.bo.shiftwidth = 2
-vim.bo.tabstop = 2
-vim.bo.softtabstop = 2
-vim.bo.textwidth = 120
+-- vim.bo.shiftwidth = 2
+-- vim.bo.tabstop = 2
+-- vim.bo.softtabstop = 2
+-- vim.bo.textwidth = 120
 
 vim.g.mapleader = " "
 vim.g.maplocalleader = ","
