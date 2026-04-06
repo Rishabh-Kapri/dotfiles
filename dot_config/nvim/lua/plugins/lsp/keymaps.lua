@@ -1,69 +1,96 @@
 local M = {}
 
-local status, whichkey = pcall(require, "which-key")
-if not status then
-  return
-end
-
-local keymap = vim.api.nvim_set_keymap
-local keymap_lua = vim.keymap.set
-local buf_keymap = vim.api.nvim_buf_set_keymap
-
 local function keymappings(client, bufnr)
-  local opts = { noremap = true, silent = true }
+  local wk = require("which-key")
+  local map = vim.keymap.set -- ↓ use vim.keymap.set consistently
+  local opts = { noremap = true, silent = true, buffer = bufnr }
 
-  -- Key mappings
-  buf_keymap(bufnr, "n", "K", "<cmd>Lspsaga hover_doc<CR>", opts)
-  -- buf_keymap(bufnr, "n", "K", "<cmd>lua vim.lsp.buf.hover()<CR>", opts)
+  -- Navigation (no picker needed)
+  map("n", "K", "<cmd>Lspsaga hover_doc<CR>", vim.tbl_extend("force", opts, { desc = "Hover Doc" }))
+  map("n", "gd", vim.lsp.buf.definition, vim.tbl_extend("force", opts, { desc = "Goto Definition" }))
+  map("n", "gD", "<cmd>Lspsaga peek_definition<CR>", vim.tbl_extend("force", opts, { desc = "Peek Definition" }))
+  map("n", "gt", vim.lsp.buf.type_definition, vim.tbl_extend("force", opts, { desc = "Type Definition" }))
+  map("n", "[d", function()
+    vim.diagnostic.jump({ count = -1 })
+  end, vim.tbl_extend("force", opts, { desc = "Prev Diagnostic" }))
+  map("n", "]d", function()
+    vim.diagnostic.jump({ count = 1 })
+  end, vim.tbl_extend("force", opts, { desc = "Next Diagnostic" }))
+  map("n", "[e", function()
+    vim.diagnostic.jump({ count = -1, severity = vim.diagnostic.severity.ERROR })
+  end, vim.tbl_extend("force", opts, { desc = "Prev Error" }))
+  map("n", "]e", function()
+    vim.diagnostic.jump({ count = 1, severity = vim.diagnostic.severity.ERROR })
+  end, vim.tbl_extend("force", opts, { desc = "Next Error" }))
 
-  keymap("n", "gd", "<cmd>lua vim.lsp.buf.definition()<CR>", vim.tbl_extend("force", opts, { desc = "Goto definition" }))
-  keymap("n", "gD", "<cmd>Lspsaga peek_definition<CR>", vim.tbl_extend("force", opts, { desc = "Peek definition" }))
-  keymap("n", "gi", "<cmd>Telescope lsp_implementations<CR>",
-    vim.tbl_extend("force", opts, { desc = "Lsp Implementations" }))
-  keymap("n", "gt", "<cmd>lua vim.lsp.buf.type_definition()<CR>",
-    vim.tbl_extend("force", opts, { desc = "Type definitions" }))
-  keymap("n", "[d", "<cmd>lua vim.diagnostic.goto_prev()<CR>",
-    vim.tbl_extend("force", opts, { desc = "Goto prev warning" }))
-  keymap("n", "]d", "<cmd>lua vim.diagnostic.goto_next()<CR>",
-    vim.tbl_extend("force", opts, { desc = "Goto next warning" }))
-  keymap("n", "[e", "<cmd>lua vim.diagnostic.goto_prev({severity = vim.diagnostic.severity.ERROR})<CR>",
-    vim.tbl_extend("force", opts, { desc = "Goto prev error" }))
-  keymap("n", "]e", "<cmd>lua vim.diagnostic.goto_next({severity = vim.diagnostic.severity.ERROR})<CR>",
-    vim.tbl_extend("force", opts, { desc = "Goto next error" }))
-
-  -- Whichkey
-  local keymap_l = {
-    l = {
-      name = "LSP",
-      a = { "<cmd>lua vim.lsp.buf.code_action()<CR>", "Code Action" },
-      -- a = { "<cmd>Lspsaga code_action<CR>", "Code Action" },
-      d = { "<cmd>lua require('telescope.builtin').diagnostics()<CR>", "Diagnostics" },
-      D = { "<cmd>lua require('plugins.lsp').toggle_diagnostics()<CR>", "Toggle Inline Diagnostics" },
-      h = { "<cmd>Lspsaga lsp_finder<CR>" },
-      i = { "<cmd>LspInfo<CR>", "Lsp Info" },
-      l = { "<cmd>lua vim.lsp.codelens.run()<CR>", "CodeLens Action" },
-      n = { "<cmd>lua vim.lsp.buf.rename()<CR>", "Rename" },
-      r = { "<cmd>lua require('telescope.builtin').lsp_references()<CR>", "References" },
-      R = { "<cmd>Trouble lsp_references<cr>", "Trouble References" },
-      s = { "<cmd>lua require('telescope.builtin').lsp_document_symbols()<CR>", "Document Symbols" },
-      t = { "<cmd>TroubleToggle document_diagnostics<CR>", "Trouble" },
-      y = { "<cmd>lua vim.diagnostic.open_float()<CR>", "Show Line Diagnostics" },
+  -- Which-key group (v2 API) ↓ replaced whichkey.register with wk.add
+  local entries = {
+    { "<leader>l",  group = "LSP",           buffer = bufnr },
+    { "<leader>la", vim.lsp.buf.code_action, desc = "Code Action", buffer = bufnr },
+    {
+      "<leader>ld",
+      function()
+        MiniExtra.pickers.diagnostic()
+      end,
+      desc = "Diagnostics",
+      buffer = bufnr,
+    },
+    {
+      "<leader>lD",
+      "<cmd>lua require('plugins.lsp').toggle_diagnostics()<CR>",
+      desc = "Toggle Diagnostics",
+      buffer = bufnr,
+    },
+    { "<leader>lh", "<cmd>Lspsaga lsp_finder<CR>", desc = "LSP Finder",      buffer = bufnr },
+    { "<leader>li", "<cmd>LspInfo<CR>",            desc = "LSP Info",        buffer = bufnr },
+    { "<leader>ll", vim.lsp.codelens.run,          desc = "CodeLens Action", buffer = bufnr },
+    { "<leader>ln", vim.lsp.buf.rename,            desc = "Rename",          buffer = bufnr },
+    {
+      "<leader>lr",
+      function()
+        MiniExtra.pickers.lsp({ scope = "references" })
+      end,
+      desc = "References",
+      buffer = bufnr,
+    },
+    { "<leader>lR", "<cmd>Trouble lsp_references toggle<CR>", desc = "Trouble References",    buffer = bufnr }, -- ↓ Trouble v3 API
+    {
+      "<leader>ls",
+      function()
+        MiniExtra.pickers.lsp({ scope = "document_symbol" })
+      end,
+      desc = "Document Symbols",
+      buffer = bufnr,
+    },
+    {
+      "<leader>lt",
+      "<cmd>Trouble diagnostics toggle filter.buf=0<CR>",
+      desc = "Trouble Buffer Diagnostics",
+      buffer = bufnr,
+    }, -- ↓ Trouble v3 API
+    { "<leader>ly", vim.diagnostic.open_float,                desc = "Show Line Diagnostics", buffer = bufnr },
+    {
+      "gi",
+      function()
+        MiniExtra.pickers.lsp({ scope = "implementation" })
+      end,
+      desc = "Implementations",
+      buffer = bufnr,
     },
   }
+
   if client.server_capabilities.documentFormattingProvider then
-    keymap_l.l.f = { "<cmd>lua vim.lsp.buf.format()<CR>", "Format File" }
+    table.insert(entries, {
+      "<leader>lf",
+      function()
+        vim.lsp.buf.format({ async = true })
+      end,
+      desc = "Format File",
+      buffer = bufnr,
+    })
   end
 
-  -- local keymap_g = {
-  --  name = "Goto",
-  --  d = { "<Cmd>lua vim.lsp.buf.definition()<CR>", "Definition" },
-  --  D = { "<Cmd>lua vim.lsp.buf.declaration()<CR>", "Declaration" },
-  --  s = { "<cmd>lua vim.lsp.buf.signature_help()<CR>", "Signature Help" },
-  --  I = { "<cmd>lua vim.lsp.buf.implementation()<CR>", "Goto Implementation" },
-  --  t = { "<cmd>lua vim.lsp.buf.type_definition()<CR>", "Goto Type Definition" },
-  -- }
-  whichkey.register(keymap_l, { buffer = bufnr, prefix = "<leader>" })
-  -- whichkey.register(keymap_g, { buffer = bufnr, prefix = "g" })
+  wk.add(entries)
 end
 
 function M.setup(client, bufnr)

@@ -1,178 +1,267 @@
---[[ # Linewise
-
-`gcw` - Toggle from the current cursor position to the next word
-`gc$` - Toggle from the current cursor position to the end of line
-`gc}` - Toggle until the next blank line
-`gc5j` - Toggle 5 lines after the current cursor position
-`gc8k` - Toggle 8 lines before the current cursor position
-`gcip` - Toggle inside of paragraph
-`gca}` - Toggle around curly brackets
-
-# Blockwise
-
-`gb2}` - Toggle until the 2 next blank line
-`gbaf` - Toggle comment around a function (w/ LSP/treesitter support)
-`gbac` - Toggle comment around a class (w/ LSP/treesitter support)
---]]
-
 return {
-	"folke/which-key.nvim",
-	event = "VimEnter",
-	config = function()
-		local icons = require("config.icons")
+  "folke/which-key.nvim",
+  event = "VimEnter",
+  config = function()
+    local icons = require("config.icons")
+    local wk = require("which-key")
 
-		local status, whichkey = pcall(require, "which-key")
-		if not status then
-			return
-		end
+    wk.setup({
+      delay = 300,
+      icons = {
+        breadcrumb = icons.ui.DoubleChevronRight,
+        separator = icons.ui.BoldArrowRight,
+        group = icons.ui.Plus,
+      },
+      win = {
+        border = "single",
+        padding = { 2, 2 },
+      },
+      layout = {
+        width = { min = 20, max = 50 },
+        spacing = 3,
+        align = "left",
+      },
+      show_help = true,
+    })
 
-		local conf = {
-			window = {
-				border = "single",    -- none, single, double, shadow
-				position = "bottom",  -- bottom, top
-				margin = { 1, 0, 1, 0 }, -- extra window margin [top, right, bottom, left]
-				padding = { 2, 2, 2, 2 }, -- extra window padding [top, right, bottom, left]
-				winblend = 0,
-			},
-			icons = {
-				breadcrumb = icons.ui.DoubleChevronRight, -- symbol used in the command line area that shows your active key combo
-				separator = icons.ui.BoldArrowRight,  -- symbol used between a key and it's label
-				group = icons.ui.Plus,                -- symbol prepended to a group
-			},
-			popup_mappings = {
-				scroll_down = "<c-d>", -- binding to scroll down inside the popup
-				scroll_up = "<c-u>", -- binding to scroll up inside the popup
-			},
-			layout = {
-				height = { min = 4, max = 25 }, -- min and max height of the columns
-				width = { min = 20, max = 50 }, -- min and max width of the columns
-				spacing = 3,                -- spacing between columns
-				align = "left",             -- align columns left, center or right
-			},
-			show_help = true,
-		}
-		whichkey.setup(conf)
+    -- ── Normal mode mappings (v2 uses wk.add()) ──────────────────────
+    wk.add({
+      -- Top-level
+      { "<leader>w",  "<cmd>noa w<CR>",          desc = "Save Without Formatting" },
+      { "<leader>q",  "<cmd>q!<CR>",             desc = "Quit" },
+      { "<leader>v",  "<C-w>v",                  desc = "Split Vertically" },
+      { "<leader>h",  "<C-w>s",                  desc = "Split Horizontally" },
+      { "<leader>e",  "<cmd>NvimTreeToggle<CR>", desc = "Explorer" },
 
-		local opts = {
-			mode = "n",  -- Normal mode
-			prefix = "<leader>",
-			buffer = nil, -- Global mappings. Specify a buffer number for buffer local mappings
-			silent = true, -- use `silent` when creating keymaps
-			noremap = true, -- use `noremap` when creating keymaps
-			nowait = false, -- use `nowait` when creating keymaps
-		}
+      -- Buffer
+      { "<leader>b",  group = "Buffer" },
+      { "<leader>bw", "<cmd>bd!<CR>",            desc = "Close Current Buffer" },
+      { "<leader>bW", "<cmd>%bd|e#|bd#<CR>",     desc = "Delete All Buffers" },
 
-		local function normal_keymap()
-			local mappings = {
-				["w"] = { "<cmd>noa w<CR>", "Save Without Formatting" },
-				["q"] = { "<cmd>q!<CR>", "Quit" },
-				["v"] = { "<C-w>v", "Split Vertically" },
-				["h"] = { "<C-w>s", "Split Horizontally" },
-				["e"] = { "<cmd>NvimTreeToggle<CR>", "Explorer" },
+      -- Find (mini.pick)
+      { "<leader>f",  group = "Find" },
+      {
+        "<leader>fb",
+        function()
+          MiniPick.builtin.buffers()
+        end,
+        desc = "Buffers",
+      },
+      {
+        "<leader>fc",
+        function()
+          MiniPick.builtin.grep({ pattern = vim.fn.expand("<cword>") })
+        end,
+        desc = "Find Word Under Cursor",
+      },
+      {
+        "<leader>fd",
+        function()
+          require("utils.finder").find_dotfiles()
+        end,
+        desc = "Dotfiles",
+      },
+      {
+        "<leader>ff",
+        function()
+          MiniPick.builtin.files()
+        end,
+        desc = "Files",
+      },
+      {
+        "<leader>fg",
+        function()
+          MiniExtra.pickers.git_files()
+        end,
+        desc = "Git Files",
+      },
+      {
+        "<leader>fh",
+        function()
+          MiniPick.builtin.help()
+        end,
+        desc = "Help Tags",
+      },
+      {
+        "<leader>fs",
+        function()
+          MiniPick.builtin.grep_live()
+        end,
+        desc = "Live Grep",
+      },
+      {
+        "<leader>fw",
+        function()
+          MiniPick.builtin.grep({ source = { scope = "current" } })
+        end,
+        desc = "Find In Current Buffer",
+      },
+      {
+        "<leader>fr",
+        function()
+          MiniExtra.pickers.oldfiles()
+        end,
+        desc = "Recent Files",
+      },
 
-				b = {
-					name = "Buffer",
-					w = { "<Cmd>bd!<Cr>", "Close Current buffer" },
-					W = { "<Cmd>%bd|e#|bd#<Cr>", "Delete All Buffers" },
-				},
-				f = {
-					name = "Find",
-					b = { "<cmd>Telescope buffers<cr>", "List All Active Buffers" },
-					c = { "<cmd>Telescope grep_string<cr>", "Find Text Under Cursor" },
-					d = { "<cmd>lua require('utils.finder').find_dotfiles()<cr>", "Dotfiles" },
-					-- f = { "<cmd>lua require('utils.finder').find_files()<cr>", "Files" }, -- Checks for git files first then filesystem
-					-- f = { "<cmd>Telescope find_files<cr>", "Find Files" },
-					g = { "<cmd>Telescope git_files<cr>", "Git Files" },
-					h = { "<cmd>Telescope help_tags<cr>", "Help Tags" },
-					s = { "<cmd>Telescope live_grep<cr>", "Search Text" },
-					r = { "<cmd>Telescope file_browser<cr>", "File Broswer" },
-					w = { "<cmd>Telescope current_buffer_fuzzy_find<cr>", "Find In Current Buffer" },
-				},
-				g = {
-					name = "Git",
-					s = { "<cmd>Neogit<CR>", "Status" },
-				},
-				-- Harpoon
-				n = {
-					name = "Navigation using Harpoon",
-					a = { "<cmd>lua require('harpoon.mark').add_file()<cr>", "Add File" },
-					c = { "<cmd>lua require('harpoon.cmd-ui').toggle_quick_menu()<cr>", "Command Menu" },
-					m = { "<cmd>lua require('harpoon.ui').toggle_quick_menu()<cr>", "UI Menu" },
-				},
-				["1"] = { "<cmd>lua require('harpoon.ui').nav_file(1)<cr>", "File 1" },
-				["2"] = { "<cmd>lua require('harpoon.ui').nav_file(2)<cr>", "File 2" },
-				["3"] = { "<cmd>lua require('harpoon.ui').nav_file(3)<cr>", "File 3" },
-				["4"] = { "<cmd>lua require('harpoon.ui').nav_file(4)<cr>", "File 4" },
-				x = {
-					name = "Project",
-					p = { "<cmd>lua require'telescope'.extensions.project.project{}<cr>", "List" },
-					s = { "<cmd>Telescope repo list<cr>", "Search" },
-				},
-				s = {
-					name = "Search",
-					b = { "<cmd>Telescope git_branches<cr>", "Checkout Branch" },
-					c = { "<cmd>Telescope colorscheme<cr>", "Colorscheme" },
-					H = { "<cmd>Telescope highlights<cr>", "Find Highlight Groups" },
-					M = { "<cmd>Telescope man_pages<cr>", "Man Pages" },
-					r = { "<cmd>Telescope oldfiles<cr>", "Open Recent File" },
-					R = { "<cmd>Telescope registers<cr>", "Registers" },
-					k = { "<cmd>Telescope keymaps<cr>", "Keymaps" },
-					C = { "<cmd>Telescope commands<cr>", "Commands" },
-					p = {
-						"<cmd>lua require('telescope.builtin').colorscheme({enable_preview = true})<cr>",
-						"Colorscheme with Preview",
-					},
-				},
-			}
-			whichkey.register(mappings, opts)
-		end
+      -- Git
+      { "<leader>g",  group = "Git" },
+      { "<leader>gs", "<cmd>Neogit<CR>", desc = "Status" },
 
-		local function code_keymap()
-			vim.cmd("autocmd FileType * lua CodeRunner()")
+      -- Harpoon
+      { "<leader>n",  group = "Harpoon" },
+      {
+        "<leader>na",
+        function()
+          require("harpoon"):list():add()
+        end,
+        desc = "Add File",
+      },
+      {
+        "<leader>nm",
+        function()
+          require("harpoon").ui:toggle_quick_menu(require("harpoon"):list())
+        end,
+        desc = "UI Menu",
+      },
+      {
+        "<leader>1",
+        function()
+          require("harpoon"):list():select(1)
+        end,
+        desc = "Harpoon File 1",
+      },
+      {
+        "<leader>2",
+        function()
+          require("harpoon"):list():select(2)
+        end,
+        desc = "Harpoon File 2",
+      },
+      {
+        "<leader>3",
+        function()
+          require("harpoon"):list():select(3)
+        end,
+        desc = "Harpoon File 3",
+      },
+      {
+        "<leader>4",
+        function()
+          require("harpoon"):list():select(4)
+        end,
+        desc = "Harpoon File 4",
+      },
 
-			function CodeRunner()
-				local bufnr = vim.api.nvim_get_current_buf()
-				local ft = vim.api.nvim_buf_get_option(bufnr, "filetype")
-				local keymap = nil
-				if ft == "python" then
-					keymap = {
-						name = "Code",
-						r = { "<cmd>update<CR><cmd>exec '!python3' shellescape(@%, 1)<cr>", "Run" },
-						m = { "<cmd>TermExec cmd='nodemon -e py %'<cr>", "Monitor" },
-					}
-				elseif ft == "lua" then
-					keymap = {
-						name = "Code",
-						r = { "<cmd>luafile %<cr>", "Run" },
-					}
-				elseif ft == "rust" then
-					keymap = {
-						name = "Code",
-						r = { "<cmd>Cargo run<cr>", "Run" },
-					}
-				elseif ft == "go" then
-					keymap = {
-						name = "Code",
-						r = { "<cmd>GoRun<cr>", "Run" },
-					}
-				elseif ft == "typescript" or ft == "typescriptreact" then
-					keymap = {
-						name = "Code",
-						o = { "<cmd>TSLspOrganize<cr>", "Organize" },
-						r = { "<cmd>TSLspRenameFile<cr>", "Rename File" },
-						i = { "<cmd>TSLspImportAll<cr>", "Import All" },
-					}
-				end
+      -- Search (misc mini.pick pickers)
+      { "<leader>s", group = "Search" },
+      {
+        "<leader>sb",
+        function()
+          MiniExtra.pickers.git_branches()
+        end,
+        desc = "Git Branches",
+      },
+      {
+        "<leader>sc",
+        function()
+          MiniExtra.pickers.hipatterns()
+        end,
+        desc = "Colorscheme",
+      },
+      {
+        "<leader>sH",
+        function()
+          MiniExtra.pickers.hl_groups()
+        end,
+        desc = "Highlight Groups",
+      },
+      {
+        "<leader>sM",
+        function()
+          MiniExtra.pickers.man_pages()
+        end,
+        desc = "Man Pages",
+      },
+      {
+        "<leader>sr",
+        function()
+          MiniExtra.pickers.oldfiles()
+        end,
+        desc = "Recent Files",
+      },
+      {
+        "<leader>sk",
+        function()
+          MiniExtra.pickers.keymaps()
+        end,
+        desc = "Keymaps",
+      },
+      {
+        "<leader>sC",
+        function()
+          MiniExtra.pickers.commands()
+        end,
+        desc = "Commands",
+      },
+      {
+        "<leader>sR",
+        function()
+          MiniExtra.pickers.registers()
+        end,
+        desc = "Registers",
+      },
+    })
 
-				if keymap ~= nil then
-					whichkey.register(
-						{ c = keymap },
-						{ mode = "n", silent = true, noremap = true, buffer = bufnr, prefix = "<leader>" }
-					)
-				end
-			end
-		end
-		normal_keymap()
-		code_keymap()
-	end
+    -- ── Filetype-specific code runner ────────────────────────────────
+    local ft_keymaps = {
+      python = {
+        r = { "<cmd>update<CR><cmd>exec '!python3' shellescape(@%, 1)<CR>", "Run" },
+        m = { "<cmd>TermExec cmd='nodemon -e py %'<CR>", "Monitor" },
+      },
+      lua = {
+        r = { "<cmd>luafile %<CR>", "Run" },
+      },
+      rust = {
+        r = { "<cmd>Cargo run<CR>", "Run" },
+      },
+      go = {
+        r = { "<cmd>GoRun<CR>", "Run" },
+      },
+      typescript = {
+        o = { "<cmd>TSLspOrganize<CR>", "Organize" },
+        r = { "<cmd>TSLspRenameFile<CR>", "Rename File" },
+        i = { "<cmd>TSLspImportAll<CR>", "Import All" },
+      },
+      typescriptreact = {
+        o = { "<cmd>TSLspOrganize<CR>", "Organize" },
+        r = { "<cmd>TSLspRenameFile<CR>", "Rename File" },
+        i = { "<cmd>TSLspImportAll<CR>", "Import All" },
+      },
+    }
+
+    vim.api.nvim_create_autocmd("FileType", {
+      callback = function()
+        local bufnr = vim.api.nvim_get_current_buf()
+        local ft = vim.bo[bufnr].filetype -- ← replaces deprecated nvim_buf_get_option
+        local keymap = ft_keymaps[ft]
+        if not keymap then
+          return
+        end
+
+        local entries = {}
+        for key, val in pairs(keymap) do
+          table.insert(entries, {
+            "<leader>c" .. key,
+            val[1],
+            desc = val[2],
+            buffer = bufnr,
+          })
+        end
+        -- group label
+        table.insert(entries, { "<leader>c", group = "Code", buffer = bufnr })
+        wk.add(entries)
+      end,
+    })
+  end,
 }

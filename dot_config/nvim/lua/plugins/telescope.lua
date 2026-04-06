@@ -1,12 +1,13 @@
 return {
   "nvim-telescope/telescope.nvim",
+  enabled = false,
   lazy = true,
+  branch = "master",
   cmd = { "Telescope" },
   keys = {
     { "<leader>f", "<leader>s", desc = "Telescope" },
   },
   dependencies = {
-    "nvim-lua/popup.nvim",
     "nvim-lua/plenary.nvim",
     { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
     "nvim-telescope/telescope-project.nvim",
@@ -18,13 +19,6 @@ return {
         require("project_nvim").setup({})
       end,
     },
-    "plenary.nvim",
-    "popup.nvim",
-    "telescope-fzf-native.nvim",
-    "telescope-project.nvim",
-    "telescope-repo.nvim",
-    "telescope-file-browser.nvim",
-    "project.nvim",
     -- "trouble.nvim",
   },
   config = function()
@@ -50,6 +44,7 @@ return {
     -- Custom previewer - skips binary files and files > 500kb
     local previewers = require("telescope.previewers")
     local Job = require("plenary.job")
+
     local preview_maker = function(filepath, bufnr, opts)
       filepath = vim.fn.expand(filepath)
 
@@ -63,10 +58,9 @@ return {
           end
 
           local mime_type = vim.split(result, "/")[1]
-
           if mime_type == "text" then
             -- Check file size synchronously
-            local stat = vim.loop.fs_stat(filepath)
+            local stat = vim.uv.fs_stat(filepath)
             if not stat then
               return
             end
@@ -91,13 +85,15 @@ return {
 
     telescope.setup({
       defaults = {
+        initial_mode = "insert",
+        create_layout = nil,
         prompt_prefix = "   ",
         selection_caret = "  ",
         entry_prefix = "  ",
         multi_icon = " ",
         hl_result_eol = true,
         results_title = "",
-        windblend = 0,
+        winblend = 0,
         wrap_results = true,
         selection_strategy = "reset",
         sort_mru = true,
@@ -129,16 +125,16 @@ return {
             ["q"] = require("telescope.actions").close,
           },
         },
-        pickers = {
-          find_files = {
-            theme = "ivy",
-            mappings = {
-              n = {
-                ["y"] = nvb_actions.file_path,
-              },
-              i = {
-                ["<C-y>"] = nvb_actions.file_path,
-              },
+      },
+      pickers = {
+        find_files = {
+          theme = "ivy",
+          mappings = {
+            n = {
+              ["y"] = nvb_actions.file_path,
+            },
+            i = {
+              ["<C-y>"] = nvb_actions.file_path,
             },
           },
         },

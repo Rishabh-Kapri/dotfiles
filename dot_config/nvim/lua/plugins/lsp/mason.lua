@@ -46,7 +46,6 @@ function M.setup(servers, opts)
     automatic_installation = false,
   })
   local lsp_signature = require("lsp_signature")
-  local telescope_builtin = require("telescope.builtin")
 
   vim.lsp.config("*", {
     capabilities = opts.capabilities,
@@ -62,7 +61,9 @@ function M.setup(servers, opts)
 
   local on_attach = function(client, bufnr)
     vim.bo[bufnr].omnifunc = "v:lua.vim.lsp.omnifunc"
-    if client.server_capabilities.inlayHintProvider then vim.lsp.inlay_hint.enable(true) end
+    if client.server_capabilities.inlayHintProvider then
+      vim.lsp.inlay_hint.enable(true)
+    end
     lsp_signature.on_attach({}, bufnr)
 
     local map = require("utils.map")("lsp")
@@ -84,12 +85,16 @@ function M.setup(servers, opts)
     map({
       desc = "Find references",
       key = "gj",
-      action = telescope_builtin.lsp_references,
+      action = function()
+        MiniExtra.pickers.lsp({ scope = "references" })
+      end,
     })
     map({
       desc = "Go to implementation",
       key = "gi",
-      action = telescope_builtin.lsp_implementations,
+      action = function()
+        MiniExtra.pickers.lsp({ scope = "implementation" })
+      end,
     })
   end
 
