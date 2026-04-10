@@ -1,8 +1,8 @@
 function DisablePluginInDir()
   local current_dir = vim.fn.getcwd()
   print(current_dir)
-  local is_personal_dir = current_dir:find("^" .. "/home/gh05t/personal") == 1
-      or current_dir:find("^" .. "/home/gh05t/.config")
+  local is_personal_dir = current_dir:find("^" .. "~/personal") == 1
+      or current_dir:find("^" .. "~/.config")
   if is_personal_dir then
     return false
   else

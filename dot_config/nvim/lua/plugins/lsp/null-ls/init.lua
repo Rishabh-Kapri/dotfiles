@@ -32,11 +32,11 @@ local sources = {
   -- with_root_file(builtins.formatting.stylua, "stylua.toml"),
 
   -- diagnostics
-  builtins.diagnostics.write_good,
+  -- builtins.diagnostics.write_good,
   -- builtins.diagnostics.eslint_d.with({
   --   only_local = "node_modules/.bin",
   -- }),
-  builtins.diagnostics.eslint_d,
+  -- builtins.diagnostics.eslint_d,
   -- builtins.diagnostics.flake8,
   -- builtins.diagnostics.tsc,
   builtins.diagnostics.zsh,
@@ -45,7 +45,7 @@ local sources = {
   -- code action
   builtins.code_actions.gitsigns,
   builtins.code_actions.gitrebase,
-  builtins.code_actions.eslint_d,
+  -- builtins.code_actions.eslint_d,
   -- builtins.code_actions.eslint_d.with({
   --   only_local = "node_modules/.bin",
   -- }),
