@@ -1,9 +1,12 @@
 [tools]
-neovim = "0.11.7"
-node = "lts"
-go = "latest"
+"aqua:neovim/neovim" = "0.11.7"
 python = "3.12"
+node = "latest"
+go = "latest"
 ripgrep = "latest"
 fd = "latest"
 fzf = "latest"
 starship = "latest"
+
+[settings]
+python.github_attestations = false
