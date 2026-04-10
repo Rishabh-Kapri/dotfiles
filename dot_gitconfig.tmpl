@@ -1,0 +1,39 @@
+[user]
+  name  = {{ .name }}
+  email = {{ .email }}
+
+[includeIf "gitdir:~/personal/"]
+  path = ~/personal/.gitconfig
+
+[includeIf "gitdir:~/work/"]
+  path = ~/personal/.gitconfig
+
+[core]
+  editor     = nvim
+  autocrlf   = input
+  pager      = delta
+
+[pull]
+  rebase = true
+
+[push]
+  autoSetupRemote = true
+
+[merge]
+  conflictstyle = diff3
+
+[diff]
+  colorMoved = default
+
+[delta]
+  navigate    = true
+  line-numbers = true
+  side-by-side = true
+
+[alias]
+  lg = log --oneline --graph --decorate --all
+  st = status -sb
+  undo = reset HEAD~1 --mixed
+
+[url "git@github.com:"]
+  insteadOf = https://github.com/
