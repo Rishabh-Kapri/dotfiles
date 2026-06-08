@@ -1,0 +1,45 @@
+/* ---- 💫 https://github.com/JaKooLit 💫 ---- */
+
+{
+  "include": [
+      "$HOME/.config/waybar/Modules",
+      "$HOME/.config/waybar/ModulesWorkspaces",
+      "$HOME/.config/waybar/ModulesCustom",
+      "$HOME/.config/waybar/ModulesGroups",
+      "$HOME/.config/waybar/UserModules",
+    ],
+  "layer": "bottom",
+  //"mode": "dock",
+  "exclusive": true,
+  "passthrough": false,
+  "position": "top",
+  "height": 20,
+  "spacing": 3,
+  "fixed-center": true,
+  "ipc": true,
+  "margin-top": 3,
+  "margin-left": 8,
+  "margin-right": 8,
+
+  "modules-left": [
+      "wlr/taskbar",
+	    "hyprland/workspaces#numbers",
+    ],
+
+  "modules-center": [
+      "clock",
+      "group/notify",	
+    ],
+
+  "modules-right": [
+      "group/laptop",
+      "custom/separator#blank",
+      "group/hardware",
+      "custom/separator#blank",  
+      "group/audio",
+      "network",
+      "bluetooth",
+      "custom/separator#blank", 
+      "custom/power",
+    ],
+}
