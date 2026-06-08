@@ -1,6 +1,0 @@
-//* ---- User Custom Modules ---- *//
-/* Add your custom waybar modules here */
-/* This file is included by all waybar configs */
-
-{
-}
