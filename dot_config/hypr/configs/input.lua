@@ -6,14 +6,16 @@ hl.config({
     kb_options = "",
     kb_rules = "",
     follow_mouse = 1,
-    sensitivity = 0, -- -1.0 - 1.0, 0 means no modification.
+    sensitivity = 0.65, -- -1.0 - 1.0, 0 means no modification.
     accel_profile = "flat",
+
+    -- Key repeat
+    repeat_rate = 28,   -- default is 25
+    repeat_delay = 300, -- default is 600
+
+    touchpad = {
+      natural_scroll = true,
+    },
   },
-  gestures = {
-    workspace_swipe = true,
-  },
-  touchpad = {
-    natural_scroll = true,
-  }
 })
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })

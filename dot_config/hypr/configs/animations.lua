@@ -1,8 +1,10 @@
-hl.animation({ leaf = "windows", enabled = true, speed = 1, bezier = "fluent_decel", style = "popin 80%" })
-hl.animation({ leaf = "windowsOut", enabled = true, speed = 1, bezier = "fluent_decel", style = "popin 80%" })
-hl.animation({ leaf = "windowsMove", enabled = true, speed = 1, bezier = "fluent_decel", style = "popin 80%" })
-hl.animation({ leaf = "fade", enabled = true, speed = 1, bezier = "fluent_decel", style = "popin 80%" })
-hl.animation({ leaf = "workspaces", enabled = true, speed = 1, bezier = "fluent_decel", style = "popin 80%" })
+hl.curve("fluent_decel", { type = "bezier", points = { { 0.1, 1 }, { 0, 1 } } })
+
+hl.animation({ leaf = "windows", enabled = true, speed = 2, bezier = "fluent_decel", style = "popin 90%" })
+hl.animation({ leaf = "windowsOut", enabled = true, speed = 2, bezier = "fluent_decel", style = "popin 90%" })
+hl.animation({ leaf = "windowsMove", enabled = true, speed = 2, bezier = "fluent_decel" })
+hl.animation({ leaf = "fade", enabled = true, speed = 2, bezier = "fluent_decel" })
+hl.animation({ leaf = "workspaces", enabled = true, speed = 3, bezier = "fluent_decel", style = "slide" })
 
 -- # animations {
 -- #   enabled = true
@@ -20,7 +22,7 @@ hl.animation({ leaf = "workspaces", enabled = true, speed = 1, bezier = "fluent_
 -- #   bezier = bounce, 1.1, 1.6, 0.1, 0.85
 -- #   bezier = sligshot, 1, -1, 0.15, 1.25
 -- #   bezier = nice, 0, 6.9, 0.5, -4.20
--- #   
+-- #
 -- #   animation = windowsIn, 1, 5, slow, popin
 -- #   animation = windowsOut, 1, 7, been, popin 70%
 -- #   animation = windowsMove, 1, 5, wind, slide

@@ -25,14 +25,30 @@ if [ -f "$PID_FILE" ]; then
   fi
 fi
 
+if [ "$1" = "region" ]; then
+  # Get region from slurp
+  GSR_REGION=$(slurp -f "%wx%h+%x+%y")
+  if [ -z "$GSR_REGION" ]; then
+    notify-send "Screen REcorder" "Recording cancelled (no region selected)" -i video-x-generic -a "Screen Recorder"
+    exit 1
+  fi
+  TARGET_ARGS="-w region -region $GSR_REGION"
+else
+  # Default: record the whole screen
+  MONITOR=$(hyprctl monitors -j | jq -r '.[] | select(.focused == true) | .name')
+  TARGET_ARGS="-w $MONITOR"
+fi
+
 # Start recording
 FILE="$DIR/Record_$(date +'%Y-%m-%d_%H-%M-%S').mp4"
 
-# Notify user
-notify-send "Screen Recorder" "Recording started..." -i video-x-generic -a "Screen Recorder"
+MONITOR=$(hyprctl monitors -j | jq -r '.[] | select(.focused == true) | .name')
 
 # Run in background: focused monitor, 60fps, default system audio, high quality
-gpu-screen-recorder -w focused -f 60 -a default_output -o "$FILE" &
+gpu-screen-recorder "$TARGET_ARGS" -f 60 -a default_output -o "$FILE" &
+
+# Notify user
+notify-send "Screen Recorder" "Recording started..." -i video-x-generic -a "Screen Recorder"
 
 # Save the PID of gpu-screen-recorder
 echo $! >"$PID_FILE"
