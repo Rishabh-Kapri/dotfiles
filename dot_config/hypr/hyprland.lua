@@ -27,3 +27,8 @@ hl.config({
     disable_hyprland_logo = true,
   },
 })
+
+hl.monitor({ output = "DP-2", mode = "2560x1440@144", position = "0x0", scale = 1 })
+
+hl.env("GDK_SCALE", "1")
+hl.env("XCURSOR_SIZE", "24")
