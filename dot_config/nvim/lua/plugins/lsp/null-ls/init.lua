@@ -29,6 +29,9 @@ local sources = {
   builtins.formatting.stylua.with({ extra_args = { "--indent-type", "Spaces", "--indent-width", "2" } }),
   builtins.formatting.goimports,
   builtins.formatting.gofumpt,
+  builtins.formatting.golines.with({
+    extra_args = { "--max-len=120", "--base-formatter=gofumpt" },
+  }),
   -- with_root_file(builtins.formatting.stylua, "stylua.toml"),
 
   -- diagnostics

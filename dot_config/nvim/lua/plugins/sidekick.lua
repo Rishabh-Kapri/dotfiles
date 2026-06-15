@@ -13,13 +13,12 @@ return {
     {
       "<tab>",
       function()
-        -- if there is a next edit, jump to it, otherwise apply it if any
+        -- if there is a next edit, jump to it or apply it, otherwise navigate to next buffer
         if not require("sidekick").nes_jump_or_apply() then
-          return "<Tab>" -- fallback to normal tab
+          vim.cmd("bnext")
         end
       end,
-      expr = true,
-      desc = "Goto/Apply Next Edit Suggestion",
+      desc = "Goto/Apply Next Edit Suggestion or next buffer",
     },
     {
       "<c-.>",

@@ -25,7 +25,7 @@ function M.setup(servers, opts)
       "gopls",
       "gofumpt",
       "goimports",
-      "golangci-lint-langserver",
+      "golines",
       "golangci-lint",
       "html",
       "isort",
