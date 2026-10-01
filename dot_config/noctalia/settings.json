@@ -388,7 +388,7 @@
         "animationDisabled": false,
         "animationSpeed": 1,
         "autoStartAuth": false,
-        "avatarImage": "/home/gh05t/Downloads/ek5qwf34aa9e1.jpeg",
+        "avatarImage": "",
         "boxRadiusRatio": 1,
         "clockFormat": "hh\\nmm",
         "clockStyle": "custom",
@@ -674,7 +674,7 @@
     },
     "wallpaper": {
         "automationEnabled": false,
-        "directory": "/home/gh05t/Pictures/Wallpapers",
+        "directory": "/home/logan/Pictures/Wallpapers",
         "enableMultiMonitorDirectories": false,
         "enabled": true,
         "favorites": [

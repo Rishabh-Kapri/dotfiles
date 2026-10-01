@@ -1,5 +1,6 @@
 [tools]
-"aqua:neovim/neovim" = "0.11.7"
+"aqua:neovim/neovim" = "0.12.5"
+"aqua:tree-sitter/tree-sitter" = "0.27.0"
 python = "3.12"
 node = "latest"
 go = "latest"

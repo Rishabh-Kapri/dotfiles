@@ -93,9 +93,19 @@ return {
     "numToStr/Comment.nvim",
     keys = { { "gc", mode = { "n", "v" } }, { "gb", mode = { "n", "v" } } },
     config = function()
-      require("Comment").setup()
+      local context_comment = require("ts_context_commentstring.integrations.comment_nvim").create_pre_hook()
+      require("Comment").setup({
+        pre_hook = function(ctx)
+          -- .env has no parser. Comment.nvim's parser fallback fails on Nvim 0.12.
+          if vim.bo.filetype == "env" then
+            return "#%s"
+          end
+          return context_comment(ctx)
+        end,
+      })
     end,
     lazy = false,
+    dependencies = { "JoosepAlviste/nvim-ts-context-commentstring" },
   },
 
   -- Better surround

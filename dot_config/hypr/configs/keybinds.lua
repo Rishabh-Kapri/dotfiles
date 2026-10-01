@@ -12,6 +12,11 @@ hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 
 -- Workspaces - Alt + 1..5
 for i = 1, 5 do
+  hl.workspace_rule({
+    workspace = tostring(i),
+    monitor = "HDMI-A-1",
+    persistent = true,
+  })
   hl.bind("ALT + " .. i, hl.dsp.focus({ workspace = i }))
   hl.bind(mainMod .. " + " .. i, hl.dsp.window.move({ workspace = i }))
 end
@@ -31,7 +36,12 @@ hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
 -- Screenshots/recording
+hl.bind("CTRL + SHIFT + 3", hl.dsp.exec_cmd("qs -c noctalia-shell ipc call plugin:screenshot takeScreenshot region"))
 hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(scripts .. "/screenshot.sh full"))
 hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd(scripts .. "/screenshot.sh"))
 hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd(scripts .. "/screenrecord.sh"))
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd(scripts .. "/capture_menu.sh"))
+
+-- Move windows
+hl.bind(mainMod .. " + SHIFT + 1", hl.dsp.window.move({ monitor = "HDMI-A-1" }))
+hl.bind(mainMod .. " + SHIFT + 2", hl.dsp.window.move({ monitor = "eDP-1" }))

@@ -38,70 +38,21 @@ return {
       { "<leader>bw", "<cmd>bd!<CR>",            desc = "Close Current Buffer" },
       { "<leader>bW", "<cmd>%bd|e#|bd#<CR>",     desc = "Delete All Buffers" },
 
-      -- Find (mini.pick)
-      { "<leader>f",  group = "Find" },
-      {
-        "<leader>fb",
-        function()
-          MiniPick.builtin.buffers()
-        end,
-        desc = "Buffers",
-      },
-      {
-        "<leader>fc",
-        function()
-          MiniPick.builtin.grep({ pattern = vim.fn.expand("<cword>") })
-        end,
-        desc = "Find Word Under Cursor",
-      },
-      {
-        "<leader>fd",
-        function()
-          require("utils.finder").find_dotfiles()
-        end,
-        desc = "Dotfiles",
-      },
-      {
-        "<leader>ff",
-        function()
-          MiniPick.builtin.files()
-        end,
-        desc = "Files",
-      },
-      {
-        "<leader>fg",
-        function()
-          MiniExtra.pickers.git_files()
-        end,
-        desc = "Git Files",
-      },
-      {
-        "<leader>fh",
-        function()
-          MiniPick.builtin.help()
-        end,
-        desc = "Help Tags",
-      },
-      {
-        "<leader>fs",
-        function()
-          MiniPick.builtin.grep_live()
-        end,
-        desc = "Live Grep",
-      },
+      -- Main picker shortcuts are defined in plugins/mini.lua.
+      { "<leader>f", group = "Find" },
       {
         "<leader>fw",
         function()
-          MiniPick.builtin.grep({ source = { scope = "current" } })
+          MiniExtra.pickers.buf_lines({ scope = "current" })
         end,
         desc = "Find In Current Buffer",
       },
       {
-        "<leader>fr",
+        "<leader>f.",
         function()
-          MiniExtra.pickers.oldfiles()
+          require("utils.finder").find_dotfiles()
         end,
-        desc = "Recent Files",
+        desc = "Dotfiles",
       },
 
       -- Git
@@ -165,7 +116,7 @@ return {
       {
         "<leader>sc",
         function()
-          MiniExtra.pickers.hipatterns()
+          MiniExtra.pickers.colorschemes()
         end,
         desc = "Colorscheme",
       },
@@ -179,7 +130,7 @@ return {
       {
         "<leader>sM",
         function()
-          MiniExtra.pickers.man_pages()
+          MiniExtra.pickers.manpages()
         end,
         desc = "Man Pages",
       },

@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cache_dir="${XDG_RUNTIME_DIR:-$HOME/.cache}/noctalia-screenshot"
+cache_file="$cache_dir/last.png"
+
+case "${1:-}" in
+  capture)
+    shift
+    "$@"
+    mkdir -p "$cache_dir"
+    chmod 700 "$cache_dir"
+    tmp_file=$(mktemp "$cache_dir/.last.XXXXXX")
+    trap 'unlink "$tmp_file" 2>/dev/null || true' EXIT
+    wl-paste --type image/png > "$tmp_file"
+    test -s "$tmp_file"
+    mv -f -- "$tmp_file" "$cache_file"
+    ;;
+  save)
+    test -s "$cache_file"
+    pictures_dir=$(xdg-user-dir PICTURES)
+    save_dir="${pictures_dir:-$HOME/Pictures}/Screenshots"
+    mkdir -p "$save_dir"
+    save_file="$save_dir/Screenshot_$(date +%Y-%m-%d_%H-%M-%S_%N).png"
+    install -m 644 "$cache_file" "$save_file"
+    printf '%s\n' "$save_file"
+    ;;
+  *)
+    printf 'Usage: %s capture command [args...] | save\n' "$0" >&2
+    exit 2
+    ;;
+esac

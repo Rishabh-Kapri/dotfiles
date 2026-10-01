@@ -13,8 +13,6 @@ return {
     "RRethy/vim-illuminate",
     "nvimtools/none-ls.nvim",
     "b0o/schemastore.nvim",
-    -- ↓ typescript.nvim is abandoned, replaced with typescript-tools
-    { "pmizio/typescript-tools.nvim", dependencies = { "nvim-lua/plenary.nvim" } },
     "zbirenbaum/neodim",
     "ray-x/lsp_signature.nvim",
   },

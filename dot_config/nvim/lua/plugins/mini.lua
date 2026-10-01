@@ -1,10 +1,8 @@
 return {
   "nvim-mini/mini.nvim",
   version = false,
-  dependencies = {
-    "echasnovski/mini.extra", -- extra pickers (lsp, git, etc.)
-    "echasnovski/mini.icons", -- file icons
-  },
+  -- WhichKey, LSP mappings, and vim.ui.select use these modules directly.
+  lazy = false,
   config = function()
     require("mini.extra").setup()
     require("mini.icons").setup()
@@ -57,9 +55,8 @@ return {
     })
     vim.ui.select = MiniPick.ui_select
     local opts = { noremap = true, silent = true }
-    local keymap = vim.api.nvim_set_keymap
     local keymap_lua = vim.keymap.set
-    keymap_lua("n", "<C-p>", "<cmd>Pick files tool='git'<cr>", vim.tbl_extend("force", opts, { desc = "Find files" }))
+    keymap_lua("n", "<C-p>", function() MiniPick.builtin.files() end, vim.tbl_extend("force", opts, { desc = "Find files" }))
   end,
   keys = {
     {
