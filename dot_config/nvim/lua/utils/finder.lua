@@ -1,24 +1,16 @@
 local M = {}
 
--- Find a file either using git files or search the filesystem
 function M.find_files()
-	local opts = {
-		hidden = true,
-	}
-	local telescope = require("telescope.builtin")
-
-	local ok = pcall(telescope.git_files, opts)
-	if not ok then
-		telescope.find_files(opts)
-	end
+  require("mini.pick").builtin.files()
 end
 
--- Find dotfiles
 function M.find_dotfiles()
-	require("telescope.builtin").find_files({
-		prompt_title = "<Dotfiles>",
-		cwd = "$HOME/personal/dotfiles",
-	})
+  local result = vim.system({ "chezmoi", "source-path" }, { text = true }):wait()
+  if result.code ~= 0 then
+    vim.notify("Could not locate chezmoi source: " .. (result.stderr or ""), vim.log.levels.ERROR)
+    return
+  end
+  require("mini.pick").builtin.files(nil, { source = { cwd = vim.trim(result.stdout), name = "Dotfiles" } })
 end
 
 return M

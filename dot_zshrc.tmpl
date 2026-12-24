@@ -97,3 +97,9 @@ eval "$(starship init zsh)"
 # Dotnet
 export DOTNET_ROOT=$HOME/.dotnet
 export PATH="$HOME/.dotnet:$HOME/.dotnet/tools:$PATH"
+{{- if stat (joinPath .chezmoi.homeDir ".fly") }}
+
+# Added by flyctl installer
+export FLYCTL_INSTALL="{{ .chezmoi.homeDir }}/.fly"
+export PATH="$FLYCTL_INSTALL/bin:$PATH"
+{{- end }}

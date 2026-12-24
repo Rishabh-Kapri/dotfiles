@@ -59,3 +59,15 @@ go/pkg/                            # compiled packages cache
 # ── Editors ───────────────────────────────────────────────────────────
 .viminfo
 .vim/undodir/                      # persistent undo files (large, machine-specific)
+
+# ── Noctalia: secrets, and only the files for this computer's version ─
+.config/noctalia/hassio.toml       # Home Assistant token
+{{ if eq (includeTemplate "noctalia-version" .) "5" -}}
+.config/noctalia/settings.json
+.config/noctalia/colors.json
+.config/noctalia/plugins.json
+.config/noctalia/user-templates.toml
+{{- else -}}
+.config/noctalia/config.toml
+.config/hypr/scripts/screenshot_notify.sh
+{{- end }}

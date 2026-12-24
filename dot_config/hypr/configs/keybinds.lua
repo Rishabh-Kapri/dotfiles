@@ -2,7 +2,7 @@ local mainMod = "SUPER"
 
 local terminal = "ghostty"
 local fileManager = "nautilus"
-local menu = "qs -c noctalia-shell ipc call launcher toggle"
+local menu = require("configs.noctalia").launcher
 local scripts = os.getenv("HOME") .. "/.config/hypr/scripts"
 
 -- Terminal, launcher, close window
@@ -30,8 +30,11 @@ hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle" }))
 hl.bind(mainMod .. " + mouse:272", hl.dsp.window.drag(), { mouse = true })
 hl.bind(mainMod .. " + mouse:273", hl.dsp.window.resize(), { mouse = true })
 
--- Screenshots/recording
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.exec_cmd(scripts .. "/screenshot.sh full"))
-hl.bind(mainMod .. " + SHIFT + D", hl.dsp.exec_cmd(scripts .. "/screenshot.sh"))
-hl.bind(mainMod .. " + SHIFT + R", hl.dsp.exec_cmd(scripts .. "/screenrecord.sh"))
+-- Screenshot keys are in configs/noctalia.lua
+
+-- Recording: press again to stop (either key stops it)
+hl.bind("CTRL + SHIFT + 5", hl.dsp.exec_cmd(scripts .. "/screenrecord.sh"))
+hl.bind("CTRL + SHIFT + 6", hl.dsp.exec_cmd(scripts .. "/screenrecord.sh region"))
+
+-- Capture menu
 hl.bind(mainMod .. " + SHIFT + P", hl.dsp.exec_cmd(scripts .. "/capture_menu.sh"))

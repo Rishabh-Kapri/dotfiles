@@ -12,7 +12,7 @@ hl.window_rule({ match = { class = "^(Spotify)$" }, opacity = "0.8 0.6" })
 hl.window_rule({ match = { class = "^(zen)$" }, opacity = "0.9 0.7" })
 
 -- NOCTALIA LAYER RULES
-hl.layer_rule({ match = { namespace = "noctalia" }, blur = true, ignore_alpha = 0.5 })
+-- (the Noctalia blur rule is in configs/noctalia.lua)
 hl.layer_rule({ match = { namespace = "logout_dialog" }, blur = true })
 
 -- FLOAT

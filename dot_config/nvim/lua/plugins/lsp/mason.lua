@@ -34,7 +34,7 @@ function M.setup(servers, opts)
       "stylua",
       "shfmt",
       "shellcheck",
-      "ts_ls",
+      -- "ts_ls",
     },
     auto_update = false,
     run_on_start = true,
@@ -57,7 +57,6 @@ function M.setup(servers, opts)
   vim.lsp.config.angularls = {
     filetypes = { "typescript", "html", "htmlangular" },
   }
-  vim.lsp.config.ts_ls = {}
 
   local on_attach = function(client, bufnr)
     vim.bo[bufnr].omnifunc = "v:lua.vim.lsp.omnifunc"

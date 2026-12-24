@@ -4,6 +4,8 @@ return {
 	config = function()
 		local api = vim.api
 		require("illuminate").configure({
+      -- The Tree-sitter provider imports the removed nvim-treesitter.locals API.
+      providers = { "lsp", "regex" },
 			filetypes_denylist = {
 				"dirvish",
 				"fugitive",

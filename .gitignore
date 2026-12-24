@@ -5,3 +5,5 @@ tmux-client*
 node_modules
 plugin/
 nvim.log
+# Home Assistant token
+*hassio.toml*

@@ -1,0 +1,16 @@
+{{- /* Prints this computer's name from .chezmoidata/machines.toml */ -}}
+{{- $root := . -}}
+{{- $name := "default" -}}
+{{- if hasKey . "machine" -}}
+{{-   $name = .machine -}}
+{{-   if not (hasKey .machines $name) -}}{{- fail (printf "machine %q is not in .chezmoidata/machines.toml" $name) -}}{{- end -}}
+{{- else -}}
+{{-   range $key, $m := .machines -}}
+{{-     if ne $key "default" -}}
+{{-       $host := get $m "hostname" | default $root.chezmoi.hostname -}}
+{{-       $user := get $m "username" | default $root.chezmoi.username -}}
+{{-       if and (eq $host $root.chezmoi.hostname) (eq $user $root.chezmoi.username) -}}{{- $name = $key -}}{{- end -}}
+{{-     end -}}
+{{-   end -}}
+{{- end -}}
+{{- $name -}}

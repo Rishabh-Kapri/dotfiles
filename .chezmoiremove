@@ -1,0 +1,3 @@
+# Files chezmoi deletes on every computer
+.config/nvim/lua/plugins/code-companion.lua
+.config/nvim/lua/plugins/supermaven.lua

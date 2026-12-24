@@ -1,0 +1,1 @@
+{{- (index .machines (includeTemplate "machine-name" .)).noctalia -}}

@@ -48,6 +48,23 @@ has_gcloud = false
 chezmoi apply
 ```
 
+## Several Computers
+
+Each computer has an entry in `.chezmoidata/machines.toml`, matched by hostname and username.
+
+| What | Where |
+| --- | --- |
+| List of computers, and which Noctalia version each runs | `.chezmoidata/machines.toml` |
+| Monitors and per-computer Hyprland settings | `.chezmoitemplates/machines/<name>/hyprland.lua` |
+| Per-computer setup script | `.chezmoitemplates/machines/<name>/setup.sh` |
+| Noctalia 4 / 5 keybinds and startup | `.chezmoitemplates/noctalia/v4.lua`, `v5.lua` |
+
+To add a computer: add an entry to `machines.toml`, copy `machines/default/` to `machines/<name>/`, and edit it.
+Check which one is in use with `chezmoi execute-template '{{ includeTemplate "machine-name" . }}'`.
+
+Private values stay out of this repo, in `~/.config/chezmoi/chezmoi.toml` under `[data]`
+(for example `weather_location = "City"`).
+
 ## Bootstrap Behavior
 
 - `chezmoi` downloads `mise` automatically if it is not already installed.
@@ -91,7 +108,6 @@ This is a personal repo, so a few paths are hardcoded and should be adjusted bef
 - `dot_local/bin/executable_tmux-sessionizer` scans `~`, `~/personal`, and `~/work`
 - `dot_gitconfig.tmpl` includes `~/personal/.gitconfig` for repos under `~/personal/` and `~/work/`
 - `tmux/init_work.sh` is tied to specific work repositories
-- `dot_config/nvim/lua/plugins/supermaven.lua` includes an absolute home path check
 
 ## Notes
 

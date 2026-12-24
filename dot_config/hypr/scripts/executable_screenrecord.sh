@@ -32,11 +32,11 @@ if [ "$1" = "region" ]; then
     notify-send "Screen REcorder" "Recording cancelled (no region selected)" -i video-x-generic -a "Screen Recorder"
     exit 1
   fi
-  TARGET_ARGS="-w region -region $GSR_REGION"
+  TARGET_ARGS=(-w region -region "$GSR_REGION")
 else
   # Default: record the whole screen
   MONITOR=$(hyprctl monitors -j | jq -r '.[] | select(.focused == true) | .name')
-  TARGET_ARGS="-w $MONITOR"
+  TARGET_ARGS=(-w "$MONITOR")
 fi
 
 # Start recording
@@ -45,10 +45,18 @@ FILE="$DIR/Record_$(date +'%Y-%m-%d_%H-%M-%S').mp4"
 MONITOR=$(hyprctl monitors -j | jq -r '.[] | select(.focused == true) | .name')
 
 # Run in background: focused monitor, 60fps, default system audio, high quality
-gpu-screen-recorder "$TARGET_ARGS" -f 60 -a default_output -o "$FILE" &
+gpu-screen-recorder "${TARGET_ARGS[@]}" -f 60 -a default_output -o "$FILE" &
+REC_PID=$!
+
+# Don't claim to be recording if the recorder quit straight away
+sleep 0.7
+if ! kill -0 "$REC_PID" 2>/dev/null; then
+  notify-send -u critical "Screen Recorder" "Recording failed to start" -a "Screen Recorder"
+  exit 1
+fi
 
 # Notify user
 notify-send "Screen Recorder" "Recording started..." -i video-x-generic -a "Screen Recorder"
 
 # Save the PID of gpu-screen-recorder
-echo $! >"$PID_FILE"
+echo "$REC_PID" >"$PID_FILE"

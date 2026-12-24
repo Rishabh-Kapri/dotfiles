@@ -1,0 +1,18 @@
+# One entry per computer. chezmoi picks the entry whose hostname and username match
+# (a field left out matches anything). Nothing matches -> "default".
+# To force one on a computer, put   machine = "laptop"   under [data] in
+# ~/.config/chezmoi/chezmoi.toml
+#
+# noctalia = which major version that computer runs (4 or 5)
+
+[machines.pc]
+hostname = "PC"
+username = "gh05t"
+noctalia = 5
+
+[machines.laptop]
+username = "logan"
+noctalia = 4
+
+[machines.default]
+noctalia = 5

@@ -1,0 +1,6 @@
+{{- $script := includeTemplate (printf "machines/%s/setup.sh" (includeTemplate "machine-name" .)) . -}}
+{{- if regexMatch "(?m)^\\s*[^#\\s]" $script -}}
+#!/bin/bash
+set -euo pipefail
+{{ $script }}
+{{- end -}}

@@ -1,0 +1,306 @@
+# Noctalia 5 config, ported from the v4 settings.json (still in this folder).
+# Changes made in the Settings window go to ~/.local/state/noctalia/settings.toml
+# and win over this file.
+
+[shell]
+avatar_path = "{{ .chezmoi.homeDir }}/Downloads/ek5qwf34aa9e1.jpeg"
+font_family = "sans-serif"
+time_format = "{:%H:%M}"
+clipboard_enabled = true
+clipboard_auto_paste = "off"
+password_style = "random"
+telemetry_enabled = false
+
+[shell.panel]
+launcher_placement = "floating"
+launcher_position = "center"
+# "attached" panels copy the bar's opacity (0 here), so keep these floating.
+control_center_placement = "floating"
+wallpaper_placement = "floating"
+transparency_mode = "solid"
+open_near_click_control_center = true
+session_placement = "floating"
+session_position = "center"
+
+[shell.launcher]
+app_grid = true
+categories = true
+sort_by_usage = true
+auto_paste = "off"
+
+[shell.launcher.providers.session]
+global = true
+
+[shell.screenshot]
+directory = "{{ .chezmoi.homeDir }}/Pictures/Screenshots"
+save_to_file = false
+# Shows a "copied" notification after each capture
+pipe_to_command = true
+pipe_command = "{{ .chezmoi.homeDir }}/.config/hypr/scripts/screenshot_notify.sh"
+copy_to_clipboard = true
+freeze_screen = true
+
+[shell.session]
+show_shortcuts = true
+
+[[shell.session.actions]]
+action = "lock"
+shortcut = "1"
+countdown_seconds = 10.0
+
+[[shell.session.actions]]
+action = "lock_and_suspend"
+shortcut = "2"
+countdown_seconds = 10.0
+
+[[shell.session.actions]]
+action = "reboot"
+shortcut = "4"
+countdown_seconds = 10.0
+
+[[shell.session.actions]]
+action = "logout"
+shortcut = "5"
+countdown_seconds = 10.0
+
+[[shell.session.actions]]
+action = "shutdown"
+shortcut = "6"
+countdown_seconds = 10.0
+variant = "destructive"
+
+[[shell.session.actions]]
+action = "reboot_uefi"
+shortcut = "7"
+countdown_seconds = 10.0
+
+# ── Bar: floating, transparent, with capsules ────────────────────────────────
+[bar]
+order = ["default"]
+
+[bar.default]
+position = "top"
+thickness = 48
+scale = 1.3
+background_opacity = 0.0
+shadow = false
+margin_edge = 2
+margin_ends = 2
+padding = 4
+widget_spacing = 6
+radius = 12
+capsule = true
+capsule_opacity = 1.0
+start = ["launcher", "active_window", "media", "workspaces"]
+center = ["clock", "notifications"]
+end = [
+  "cpu", "temp", "ram", "disk",
+  "tray", "battery", "volume", "brightness", "network", "bluetooth",
+  "privacy", "screenshot", "screen_toolkit", "hassio", "phone",
+  "control-center",
+]
+
+[bar.default.dead_zone.actions]
+right = "panel-toggle control-center"
+
+[widget.launcher]
+type = "launcher"
+custom_image = "/usr/share/pixmaps/fedora-logo-sprite.svg"
+custom_image_colorize = false
+
+[widget.active_window]
+type = "active_window"
+max_length = 145.0
+title_scroll = "on_hover"
+show_empty_label = false
+
+[widget.media]
+type = "media"
+max_length = 145.0
+title_scroll = "on_hover"
+artist_first = true
+show_progress = true
+hide_when_no_media = true
+
+# Workspaces with their app icons (v4 "showApplications")
+[widget.workspaces]
+type = "taskbar"
+group_by_workspace = true
+hide_empty_workspaces = false
+show_workspace_label = true
+workspace_label_placement = "inside"
+icon_scale = 0.9
+inactive_opacity = 0.8
+focused_color = "primary"
+occupied_color = "secondary"
+empty_color = "secondary"
+
+[widget.clock]
+type = "clock"
+format = "{:%H:%M %a, %b %d}"
+tooltip_format = "{:%H:%M %a, %b %d}"
+font_family = "JetBrainsMono NFM"
+
+[widget.notifications]
+type = "notifications"
+hide_when_no_unread = false
+
+[widget.cpu]
+type = "sysmon"
+stat = "cpu_usage"
+visualization = "none"
+
+[widget.temp]
+type = "sysmon"
+stat = "cpu_temp"
+visualization = "none"
+
+[widget.ram]
+type = "sysmon"
+stat = "ram_used"
+visualization = "none"
+
+[widget.disk]
+type = "sysmon"
+stat = "disk_used_pct"
+path = "/"
+visualization = "none"
+
+[widget.tray]
+type = "tray"
+drawer = true
+pinned = ["tailscale"]
+
+[widget.battery]
+type = "battery"
+display_mode = "graphic"
+
+[widget.volume]
+type = "volume"
+show_label = false
+
+[widget.brightness]
+type = "brightness"
+show_label = false
+
+[widget.network]
+type = "network"
+show_label = false
+
+[widget.bluetooth]
+type = "bluetooth"
+show_label = false
+
+[widget.privacy]
+type = "privacy"
+hide_inactive = false
+icon_spacing = 4
+active_color = "primary"
+
+[widget.screenshot]
+type = "screenshot"
+
+[widget.screen_toolkit]
+type = "alexander/screen-toolkit:widget"
+
+[widget.hassio]
+type = "pozzoo/hassio:status"
+
+[widget.phone]
+type = "icefish/phone-connect:bar"
+
+[widget.control-center]
+type = "control-center"
+icon_color = "secondary"
+
+[[control_center.shortcuts]]
+type = "wifi"
+[[control_center.shortcuts]]
+type = "bluetooth"
+[[control_center.shortcuts]]
+type = "wallpaper"
+[[control_center.shortcuts]]
+type = "notification"
+[[control_center.shortcuts]]
+type = "power_profile"
+[[control_center.shortcuts]]
+type = "caffeine"
+[[control_center.shortcuts]]
+type = "nightlight"
+
+[dock]
+enabled = true
+position = "bottom"
+auto_hide = true
+reserve_space = false
+background_opacity = 1.0
+active_monitor_only = true
+launcher_position = "none"
+
+[theme]
+mode = "dark"
+source = "wallpaper"
+wallpaper_scheme = "m3-tonal-spot"
+
+[wallpaper]
+enabled = true
+directory = "{{ .chezmoi.homeDir }}/Pictures/Wallpapers"
+fill_mode = "crop"
+fill_color = "#000000"
+transition = ["fade", "disc", "stripes", "wipe", "pixel", "honeycomb"]
+transition_duration = 1500
+
+[wallpaper.automation]
+enabled = false
+
+[location]
+auto_locate = false
+address = {{ get . "weather_location" | default "" | quote }}
+
+[weather]
+enabled = true
+unit = "metric"
+effects = true
+
+[audio]
+enable_sounds = false
+enable_overdrive = false
+
+[bluetooth]
+connect_when_enabled = true
+
+[nightlight]
+enabled = false
+temperature_day = 6500
+temperature_night = 4000
+
+[notification]
+enable_daemon = true
+position = "top_right"
+layer = "overlay"
+background_opacity = 1.0
+
+[osd]
+position = "top_right"
+hide_delay_ms = 2000
+background_opacity = 1.0
+
+[lockscreen]
+lock_before_suspend = true
+blur_intensity = 1.0
+tint_intensity = 0.2
+
+[desktop_widgets]
+enabled = false
+
+[plugins]
+enabled = ["pozzoo/hassio", "alexander/screen-toolkit", "icefish/phone-connect"]
+auto_update = "none"
+
+[plugin_settings."icefish/phone-connect"]
+panel_placement = "widget"
+
+[plugin_settings."alexander/screen-toolkit"]
+video-path = "~/"
+selected-ocr-lang = "eng"
+gif-max-seconds = 30

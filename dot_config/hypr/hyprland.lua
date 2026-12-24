@@ -1,6 +1,6 @@
 -- Autostart
 hl.on("hyprland.start", function()
-  hl.exec_cmd("qs -c noctalia-shell")
+  hl.exec_cmd(require("configs.noctalia").start)
   hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP")
   hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE")
   hl.exec_cmd("systemctl --user start hyprland-session.target")
@@ -28,7 +28,8 @@ hl.config({
   },
 })
 
-hl.monitor({ output = "DP-2", mode = "2560x1440@144", position = "0x0", scale = 1 })
+-- Monitors and other per-computer settings
+require("configs.machine")
 
 hl.env("GDK_SCALE", "1")
 hl.env("XCURSOR_SIZE", "24")
