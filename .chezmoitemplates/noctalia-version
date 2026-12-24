@@ -1,1 +1,4 @@
+{{- /* Noctalia 5 has a "noctalia" command and 4 doesn't, so what is installed wins. Otherwise use machines.toml. */ -}}
+{{- if lookPath "noctalia" -}}5{{- else -}}
 {{- (index .machines (includeTemplate "machine-name" .)).noctalia -}}
+{{- end -}}

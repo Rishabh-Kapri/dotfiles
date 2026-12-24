@@ -1,0 +1,244 @@
+#!/bin/bash
+# dots - bring this computer up to date with the dotfiles repo.
+#
+#   dots        back up, download, show what changes, ask, apply, update Neovim plugins
+#   dots undo   put back the files from before the last "dots"
+#   dots help   show this text
+#
+# First time on a computer (new, or one that doesn't have this command yet):
+#   bash <(curl -fsSL https://raw.githubusercontent.com/Rishabh-Kapri/dotfiles/master/dot_local/bin/executable_dots)
+set -euo pipefail
+
+REPO=https://github.com/Rishabh-Kapri/dotfiles.git
+CONFIG=$HOME/.config/chezmoi/chezmoi.toml
+STATE=$HOME/.local/state/dots
+NVIM_DATA=$HOME/.local/share/nvim
+LOCK=$HOME/.config/nvim/lazy-lock.json
+export PATH="$HOME/.local/bin:$PATH"
+
+say()  { printf '\n\033[1;34m==>\033[0m %s\n' "$*"; }
+warn() { printf '\033[1;33m!\033[0m %s\n' "$*"; }
+die()  { printf '\033[1;31mStopped:\033[0m %s\n' "$*" >&2; exit 1; }
+yes()  { local a; read -rp "$1 [y/N] " a || a=; [[ $a == [yY]* ]]; }
+hash() { sha256sum "$1" 2>/dev/null | cut -d' ' -f1 || true; }
+has_data() { chezmoi execute-template "{{ hasKey . \"$1\" }}" | grep -qx true; }
+
+# set_data key value: add a line under [data] in the private chezmoi config
+set_data() {
+  mkdir -p "$(dirname "$CONFIG")"; touch "$CONFIG"; chmod 600 "$CONFIG"
+  grep -q '^\[data\]' "$CONFIG" || printf '\n[data]\n' >>"$CONFIG"
+  local tmp; tmp=$(mktemp)
+  LINE="$1 = $2" awk '{ print } /^\[data\]/ && !done { print "  " ENVIRON["LINE"]; done = 1 }' "$CONFIG" >"$tmp"
+  cat "$tmp" >"$CONFIG"; rm -f "$tmp"
+}
+quoted() { local v=${1//\\/\\\\}; printf '"%s"' "${v//\"/\\\"}"; }
+
+wait_nvim_closed() {
+  while pgrep -u "$(id -u)" -x nvim >/dev/null; do
+    read -rp "Neovim is open. Close it, then press Enter (Ctrl-C to stop) " || die "Neovim is open."
+  done
+}
+
+get_repo() {
+  command -v git >/dev/null || die "install git first."
+  if ! command -v chezmoi >/dev/null; then
+    say "Installing chezmoi"
+    sh -c "$(curl -fsSL https://get.chezmoi.io)" -- -b "$HOME/.local/bin"
+  fi
+  # .gitconfig makes git use SSH for GitHub, so plugin downloads fail without a key
+  local reply; reply=$(${GIT_SSH_COMMAND:-ssh} -T -o ConnectTimeout=10 -o StrictHostKeyChecking=accept-new git@github.com 2>&1 </dev/null || true)
+  if ! grep -q 'successfully authenticated' <<<"$reply"; then
+    echo "$reply"
+    die "GitHub doesn't accept this computer's SSH key. Make one with 'ssh-keygen -t ed25519', add ~/.ssh/id_ed25519.pub at https://github.com/settings/keys, then run this again."
+  fi
+  SRC=$(chezmoi source-path 2>/dev/null) || SRC=
+  if [ -z "$SRC" ] || [ ! -d "$SRC/.git" ]; then
+    say "Downloading the dotfiles"
+    chezmoi init "$REPO"
+    SRC=$(chezmoi source-path)
+  fi
+
+  say "Checking for new dotfiles"
+  if [ -n "$(git -C "$SRC" status --porcelain)" ]; then
+    warn "The dotfiles folder here has edits that were never committed:"
+    git -C "$SRC" status --short
+    yes "Set them aside (kept in 'git stash') and continue?" || die "nothing was changed. Commit them with: chezmoi cd"
+    git -C "$SRC" stash push -u -m "dots $(date +%F_%T)"
+  fi
+  git -C "$SRC" fetch origin || die "couldn't reach GitHub."
+  local branch; branch=$(git -C "$SRC" branch --show-current)
+  if [ "$branch" != master ]; then
+    warn "Switching from branch '${branch:-none}' to master. Nothing on '${branch:-none}' is lost."
+    git -C "$SRC" switch master
+  fi
+  git -C "$SRC" merge --ff-only origin/master ||
+    die "this computer has commits that clash with GitHub. Fix with: chezmoi cd, then git pull --rebase"
+  local ahead; ahead=$(git -C "$SRC" rev-list --count origin/master..HEAD)
+  [ "$ahead" = 0 ] || warn "$ahead commit(s) here are not on GitHub yet. Send them with: chezmoi git push"
+}
+
+fill_settings() {
+  local v
+  if ! has_data name; then
+    v=$(git config --global user.name || true); read -rp "Your name for git [$v]: " REPLY; set_data name "$(quoted "${REPLY:-$v}")"
+  fi
+  if ! has_data email; then
+    v=$(git config --global user.email || true); read -rp "Your email for git [$v]: " REPLY; set_data email "$(quoted "${REPLY:-$v}")"
+  fi
+  has_data has_pnpm   || set_data has_pnpm   "$(command -v pnpm   >/dev/null && echo true || echo false)"
+  has_data has_gcloud || set_data has_gcloud "$(command -v gcloud >/dev/null && echo true || echo false)"
+
+  MACHINE=$(chezmoi execute-template '{{ includeTemplate "machine-name" . }}')
+  if [ "$MACHINE" = default ] && ! has_data machine; then
+    warn "I don't recognise this computer ($(id -un) on $(uname -n))."
+    local names; mapfile -t names < <(chezmoi execute-template '{{ range $k, $v := .machines }}{{ $k }}{{ "\n" }}{{ end }}' | sed '/^$/d')
+    echo "Which one is it? Pick default for a new computer."
+    PS3="Number: "
+    select v in "${names[@]}"; do [ -z "$v" ] || break; done
+    [ -n "${v:-}" ] || die "no computer picked."
+    set_data machine "$(quoted "$v")"; MACHINE=$v
+  fi
+  echo "This computer: $MACHINE, Noctalia $(chezmoi execute-template '{{ includeTemplate "noctalia-version" . }}')"
+}
+
+# Copy everything that is about to change into $BACKUP
+back_up() {
+  BACKUP=$STATE/backups/$(date +%Y%m%d-%H%M%S)
+  mkdir -p "$BACKUP/files"; chmod 700 "$STATE" "$BACKUP"
+  : >"$BACKUP/new"
+  local f
+  while IFS= read -r f; do
+    if [ -d "$HOME/$f" ] && [ ! -L "$HOME/$f" ]; then continue
+    elif [ -e "$HOME/$f" ] || [ -L "$HOME/$f" ]; then (cd "$HOME" && cp -a --parents "./$f" "$BACKUP/files/")
+    else echo "$f" >>"$BACKUP/new"; fi
+  done < <(sed -E '/^.R /d; s/^.. //' <<<"$STATUS"; [ -z "$PLUGINS" ] || echo .config/nvim/lazy-lock.json)
+  if [ -n "$PLUGINS" ] && [ -d "$NVIM_DATA" ]; then
+    echo "Backing up Neovim plugins..."
+    cp -a --reflink=auto "$NVIM_DATA" "$BACKUP/nvim-data"
+  fi
+  touch "$BACKUP/complete"
+  echo "Backup: $BACKUP"
+}
+
+update() {
+  get_repo
+  fill_settings
+
+  STATUS=$(chezmoi status)
+  # Only touch plugins when the repo's plugin list changed since last time, so newer ones here aren't undone
+  local want; want=$(hash "$SRC/dot_config/nvim/lazy-lock.json"); PLUGINS=
+  if [ "$(cat "$STATE/plugins" 2>/dev/null || true)" != "$want" ] && [ "$(hash "$LOCK")" != "$want" ]; then PLUGINS=1; fi
+
+  if [ -z "$STATUS$PLUGINS" ]; then
+    mkdir -p "$STATE"; echo "$want" >"$STATE/plugins"
+    say "Everything is up to date."; return
+  fi
+
+  say "What will change (A = new, M = changed, D = removed, R = setup script)"
+  sed -E '/^$/d; s/^.(.) /  \1  /' <<<"$STATUS"
+  [ -z "$PLUGINS" ] || echo "  +  Neovim plugins set to the versions in the repo"
+  local edited; edited=$(grep -E '^[^ ]' <<<"$STATUS" | sed -E 's/^.. /    /' || true)
+  if [ -n "$edited" ]; then
+    warn "These were edited on this computer, and those edits will be replaced:"; echo "$edited"
+  fi
+  local a
+  while :; do
+    read -rp "Go ahead? [y = yes, d = show details, n = no] " a || a=n
+    case $a in
+      y|Y) break ;;
+      d|D) chezmoi diff || true ;;
+      n|N) die "none of your settings were changed." ;;
+    esac
+  done
+
+  [ -z "$PLUGINS" ] || wait_nvim_closed
+  say "Backing up"; back_up
+  trap 'warn "Something failed. To go back: dots undo  (or: bash \"$SRC/dot_local/bin/executable_dots\" undo)"' ERR
+  say "Applying"; chezmoi apply --force
+
+  if [ -n "$PLUGINS" ]; then
+    say "Updating Neovim plugins (can take a few minutes)"
+    cp "$SRC/dot_config/nvim/lazy-lock.json" "$LOCK"
+    mise exec -- nvim --headless "+Lazy! restore" +qa >"$BACKUP/plugins.log" 2>&1
+    mise exec -- nvim --headless "+Lazy! clean" +qa >>"$BACKUP/plugins.log" 2>&1
+    # Starting Neovim can rewrite the list, so set it again
+    cp "$SRC/dot_config/nvim/lazy-lock.json" "$LOCK"
+    check_plugins
+    install_parsers
+  fi
+  mkdir -p "$STATE"; echo "$want" >"$STATE/plugins"
+  trap - ERR
+  reload_hyprland
+  local left; left=$(chezmoi status)
+  [ -z "$left" ] || { warn "Still different from the repo:"; echo "$left"; }
+  say "Done. If anything looks wrong: dots undo"
+}
+
+check_plugins() {
+  local name commit bad=
+  while read -r name commit; do
+    [ -d "$NVIM_DATA/lazy/$name" ] || continue
+    [ "$(git -C "$NVIM_DATA/lazy/$name" rev-parse HEAD 2>/dev/null)" = "$commit" ] || bad+=" $name"
+  done < <(sed -nE 's/^ *"([^"]+)": .*"commit": "([0-9a-f]+)".*/\1 \2/p' "$LOCK")
+  if [ -n "$bad" ]; then warn "These plugins didn't update:$bad"; echo "  Open Neovim and run :Lazy restore. Log: $BACKUP/plugins.log"
+  else echo "Plugins match the repo."; fi
+}
+
+# Install the languages listed in treesitter.lua now. Neovim shows errors if it is opened before they are ready.
+install_parsers() {
+  local list l missing=
+  list=$(sed -n '/treesitter\.install({/,/})/p' "$HOME/.config/nvim/lua/plugins/treesitter.lua" | grep -oE '"[a-z_]+"' | paste -sd,) || return 0
+  [ -n "$list" ] || return 0
+  echo "Installing Neovim language support..."
+  mise exec -- nvim --headless "+lua require('nvim-treesitter').install({$list}):wait(240000)" +qa >>"$BACKUP/plugins.log" 2>&1 || true
+  for l in ${list//[\",]/ }; do [ -e "$NVIM_DATA/site/parser/$l.so" ] || missing+=" $l"; done
+  if [ -n "$missing" ]; then warn "Not installed yet:$missing"; echo "  Neovim tries again when opened. Log: $BACKUP/plugins.log"
+  else echo "Language support is ready."; fi
+}
+
+reload_hyprland() {
+  [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ] || return 0
+  hyprctl reload >/dev/null || true
+  local e; e=$(hyprctl configerrors 2>/dev/null || true)
+  if grep -q '[^[:space:]]' <<<"$e" && ! grep -qi '^no errors' <<<"$e"; then warn "Hyprland reports a problem:"; echo "$e"; fi
+}
+
+undo() {
+  local b= d f aside
+  for d in "$STATE"/backups/*/; do
+    if [ -e "$d/complete" ] && [ ! -e "$d/undone" ]; then b=${d%/}; fi
+  done
+  [ -n "$b" ] || die "there is no backup to go back to."
+  say "Backup from $(basename "$b")"
+  (cd "$b/files" && find . ! -type d | sed 's|^\./|  |')
+  yes "Put these back?" || die "nothing was changed."
+  [ ! -d "$b/nvim-data" ] || wait_nvim_closed
+  # What is there now is moved here, not deleted
+  aside=$b/replaced-$(date +%H%M%S); mkdir -p "$aside"
+  while IFS= read -r f; do
+    if [ -e "$HOME/$f" ] || [ -L "$HOME/$f" ]; then
+      mkdir -p "$aside/$(dirname "$f")"; mv "$HOME/$f" "$aside/$f"
+    fi
+  done < <(cat "$b/new"; cd "$b/files" && find . ! -type d | sed 's|^\./||')
+  while IFS= read -r f; do
+    mkdir -p "$HOME/$(dirname "$f")"; cp -a "$b/files/$f" "$HOME/$f"
+  done < <(cd "$b/files" && find . ! -type d | sed 's|^\./||')
+  if [ -d "$b/nvim-data" ]; then
+    [ ! -d "$NVIM_DATA" ] || mv "$NVIM_DATA" "$aside/nvim-data"
+    cp -a --reflink=auto "$b/nvim-data" "$NVIM_DATA"
+    rm -f "$STATE/plugins"
+  fi
+  touch "$b/undone"
+  if command -v mise >/dev/null; then mise trust -q "$HOME/.config/mise/config.toml" && mise install || warn "Run 'mise install' yourself later."; fi
+  reload_hyprland
+  say "Done. The replaced files are in $aside"
+  echo "The next 'dots' will offer the same changes again."
+}
+
+# Everything is in functions, so this file can safely be replaced while it runs
+case "${1:-}" in
+  "")   update ;;
+  undo) undo ;;
+  *)    sed -n '2,/^set /{/^set /d;s/^# \{0,1\}//;p}' "$0" ;;
+esac
+exit

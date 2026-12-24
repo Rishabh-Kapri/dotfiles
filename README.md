@@ -23,30 +23,22 @@ This repo provisions a shell, terminal, and editor setup centered on `zsh`, `tmu
 - optional: `xclip` for tmux clipboard copy support
 - optional: `bc` for the tmux version check in `dot_tmux.conf`
 
-## Install
+## Set Up Or Update A Computer
 
-1. Install `chezmoi` and `git`.
-2. Initialize the dotfiles:
-
-```sh
-chezmoi init --apply Rishabh-Kapri/dotfiles
-```
-
-3. If you want the templated values in `.gitconfig` and `.zshrc`, create `~/.config/chezmoi/chezmoi.toml`:
-
-```toml
-[data]
-name = "Your Name"
-email = "you@example.com"
-has_pnpm = true
-has_gcloud = false
-```
-
-4. Re-apply after updating template data:
+First time on a computer, new or old (needs `git` and `curl`):
 
 ```sh
-chezmoi apply
+bash <(curl -fsSL https://raw.githubusercontent.com/Rishabh-Kapri/dotfiles/master/dot_local/bin/executable_dots)
 ```
+
+After that, on any computer:
+
+```sh
+dots        # back up, download, show what changes, ask, apply
+dots undo   # put back the files from before the last "dots"
+```
+
+It works out which computer it is on, asks for anything missing, and updates Neovim's plugins too.
 
 ## Several Computers
 
@@ -54,7 +46,7 @@ Each computer has an entry in `.chezmoidata/machines.toml`, matched by hostname 
 
 | What | Where |
 | --- | --- |
-| List of computers, and which Noctalia version each runs | `.chezmoidata/machines.toml` |
+| List of computers, and the Noctalia version to assume if version 5 is not installed | `.chezmoidata/machines.toml` |
 | Monitors and per-computer Hyprland settings | `.chezmoitemplates/machines/<name>/hyprland.lua` |
 | Per-computer setup script | `.chezmoitemplates/machines/<name>/setup.sh` |
 | Noctalia 4 / 5 keybinds and startup | `.chezmoitemplates/noctalia/v4.lua`, `v5.lua` |

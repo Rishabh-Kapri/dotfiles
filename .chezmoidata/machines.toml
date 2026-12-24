@@ -3,7 +3,7 @@
 # To force one on a computer, put   machine = "laptop"   under [data] in
 # ~/.config/chezmoi/chezmoi.toml
 #
-# noctalia = which major version that computer runs (4 or 5)
+# noctalia = which major version to set up (4 or 5). If Noctalia 5 is installed, 5 is used anyway.
 
 [machines.pc]
 hostname = "PC"
